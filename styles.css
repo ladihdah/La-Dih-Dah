@@ -471,3 +471,21 @@ button.buy-link { background: none; border: none; border-bottom: 1px solid var(-
 .card .thumb { position: relative; }
 .card .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .shown-in { position: absolute; left: 10px; bottom: 10px; background: rgba(30,28,25,0.65); color: var(--cream); font-size: 0.68rem; letter-spacing: 0.08em; padding: 4px 9px; }
+
+/* ---------- Bag / cart ---------- */
+.bag-count { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; background: var(--gold); color: var(--cream); border-radius: 9px; font-size: 0.7rem; text-align: center; line-height: 18px; }
+.btn-block { display: block; width: 100%; margin-top: 16px; cursor: pointer; background: transparent; font-family: var(--sans); }
+.btn-block:disabled { opacity: 0.4; cursor: not-allowed; }
+.qty { display: inline-flex; align-items: center; gap: 10px; }
+.qty button { width: 30px; height: 30px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 1rem; color: var(--charcoal); }
+.qty .remove { width: auto; border: none; text-decoration: underline; font-size: 0.78rem; opacity: 0.6; margin-left: 8px; }
+.bag { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; }
+@media (max-width: 800px) { .bag { grid-template-columns: 1fr; gap: 28px; } }
+.bag-row { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.bag-row img { width: 84px; height: 105px; object-fit: cover; }
+.bag-summary { background: var(--cream-deep); padding: 26px; border: 1px solid var(--line); position: sticky; top: 100px; }
+.sum-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.sum-row.small { font-size: 0.85rem; }
+.fine.error { color: #8a2b2b; opacity: 1; }
+.added { padding: 20px 0; }
+[hidden] { display: none !important; }

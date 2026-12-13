@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You | La-Dih-Dah</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img src="logo-gold-circle.png" alt="La-Dih-Dah">
+      <span class="brand-name">La-Dih-Dah</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="scents.html">Scents</a></li>
+        <li><a href="story.html">Our Story</a></li>
+        <li><a href="yoga.html">Yoga</a></li>
+        <li><a href="care-contact.html">Care &amp; Contact</a></li>
+        <li><a href="policies.html">Policies</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="eyebrow">FROM MY TABLE TO YOURS</div>
+    <h1 class="title" style="font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.2rem);" id="done-title">Thank you</h1>
+    <p class="intro" id="done-msg" style="max-width:520px;margin:0 auto;">Checking your order…</p>
+    <p style="margin-top:28px;"><a class="btn btn-dark" href="shop.html">Back to the shop</a></p>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="logo-gold-circle.png" alt="La-Dih-Dah" style="height:52px;margin-bottom:16px;">
+        <p style="opacity:0.75;max-width:320px;font-size:0.9rem;">Handcrafted candles, hand-poured in Ontario. Made with intention, from my table to yours.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">Candles</a></li>
+          <li><a href="shop.html#market">Tealights &amp; Melts</a></li>
+          <li><a href="shop.html#ritual">Ritual Boxes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>La-Dih-Dah</h4>
+        <ul>
+          <li><a href="story.html">Our Story</a></li>
+          <li><a href="scents.html">Scents</a></li>
+          <li><a href="care-contact.html">Candle Care</a></li>
+          <li><a href="care-contact.html">Contact</a></li>
+          <li><a href="policies.html">Shipping &amp; Policies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 La-Dih-Dah Handcrafted Goods</span>
+      <span>Hand-poured in Ontario, Canada</span>
+    </div>
+  </div>
+</footer>
+
+<audio id="bgMusic" src="theme-music.mp3" loop></audio>
+<button class="music-toggle" id="musicToggle" aria-label="Toggle background music">♪</button>
+<script>
+  const audio = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicToggle");
+  btn.addEventListener("click", () => {
+    if (audio.paused) { audio.play(); btn.classList.add("playing"); }
+    else { audio.pause(); btn.classList.remove("playing"); }
+  });
+</script>
+<script src="site.js"></script>
+<script type="module">
+import { CONFIG, clearCart } from "./cart.js";
+const id = new URLSearchParams(location.search).get("session_id");
+const msg = document.getElementById("done-msg");
+const esc = s => String(s).replace(/[<>&"]/g, "");
+(async () => {
+  try {
+    const r = await fetch(`${CONFIG.WORKER_URL}/status?session_id=${encodeURIComponent(id)}`);
+    const s = await r.json();
+    if (s.status === "complete") {
+      clearCart();
+      msg.innerHTML = `Your order is in${s.email ? ` and a receipt is on its way to <strong>${esc(s.email)}</strong>` : ""}. Every piece is hand-poured with care — poured-to-order colours may take up to 7 days before they ship. From my table to yours, thank you.<br><br><em style="font-family:var(--serif);color:var(--gold);font-size:1.3rem;">— Lenka</em>`;
+    } else {
+      document.getElementById("done-title").textContent = "Almost there";
+      msg.innerHTML = `Your payment wasn't completed. <a href="cart.html" style="text-decoration:underline">Return to your bag</a> to try again.`;
+    }
+  } catch { msg.textContent = "Thank you! If you have any questions about your order, email info@la-dih-dah.com."; }
+})();
+</script>
+</body>
+</html>
