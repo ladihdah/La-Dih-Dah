@@ -17,7 +17,7 @@ function render() {
     const lp = linePrice(item); if (!lp) return "";
     subtotal += lp.unit * lp.qty; grams += lp.product.grams * lp.qty;
     return `<div class="bag-row">
-      <img src="${lp.product.img}" alt="">
+      <img src="${lp.product.img || "logo-moon-mark.png"}" alt="" ${lp.product.img ? "" : 'style="object-fit:contain;padding:14px;background:var(--cream-deep)"'}>
       <div class="bag-info">
         <div class="card-title" style="font-size:1.2rem;">${lp.product.name} <span class="card-tag" style="display:inline">${lp.product.size}</span></div>
         <div class="card-desc" style="margin:2px 0 8px;">${describe(item)}</div>

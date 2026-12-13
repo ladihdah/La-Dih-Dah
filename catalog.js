@@ -33,7 +33,7 @@ export const LEAD_DAYS = 7;
 export const PRODUCTS = [
   { id: "signature",  section: "candles", name: "Signature Candle",  size: "15 oz", price: 49.95, grams: 950,  img: "media/card-signature.jpg", video: "media/card-signature.mp4", shown: "Pumpkin Caramel",
     desc: "Our statement vessel. Crackling wood wick, hand-poured coconut wax blend.", vessels: ["black", "frosted"], wax: true, multi: 5 },
-  { id: "apothecary", section: "candles", name: "Apothecary Candle", size: "13 oz", price: 44.95, grams: 800,  img: "hand-poured.jpeg",
+  { id: "apothecary", section: "candles", name: "Apothecary Candle", size: "13 oz", price: 44.95, grams: 800,  img: null,
     desc: "A generous apothecary jar with a crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
   { id: "lux9",       section: "candles", name: "LUX Candle",        size: "9 oz",  price: 34.95, grams: 570,  img: "media/card-lux9.jpg", video: "media/card-lux9.mp4", shown: "Pumpkin Caramel",
     desc: "Our everyday luxury — sleek vessel, crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
@@ -57,7 +57,7 @@ export const PRODUCTS = [
     desc: "Six-cube clamshell. Pop one in your warmer — no flame needed.", vessels: null, wax: false, multi: null },
   { id: "meltpie", section: "small", name: "Wax Melts", size: "Round · 6 wedges", price: 8.95, grams: 150, img: "media/card-meltpie.jpg", video: "media/card-meltpie.mp4", shown: "Pumpkin Caramel",
     desc: "Our round 'pie' clamshell — six snap-off wedges.", vessels: null, wax: false, multi: null },
-  { id: "melt8",   section: "small", name: "Wax Melts", size: "8 cubes", price: 11.95, grams: 200, img: "media/melts-cubes.jpg",
+  { id: "melt8",   section: "small", name: "Wax Melts", size: "8 cubes", price: 11.95, grams: 200, img: null,
     desc: "Eight-cube clamshell for the melt devotees.", vessels: null, wax: false, multi: null }
 ];
 

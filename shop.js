@@ -10,7 +10,9 @@ const strengthLabel = n => ["", "Soft", "Medium", "Strong"][n] || "";
 
 function card(p) {
   const from = p.multi ? `<span class="from">from</span> ` : "";
-  const media = p.video
+  const media = !p.img
+    ? `<div class="photo-soon"><img src="logo-moon-mark.png" alt=""><span>Photo coming soon</span></div>`
+    : p.video
     ? `<video src="${p.video}" poster="${p.img}" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} ${p.size}"></video>`
     : `<img src="${p.img}" alt="${p.name} ${p.size}" loading="lazy">`;
   return `<div class="card">
