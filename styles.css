@@ -540,3 +540,5 @@ button.buy-link { background: none; border: none; border-bottom: 1px solid var(-
 .layer-art .jar { padding-top: 0; }
 .layer-art .jar span { flex: none; height: 25%; }
 .layer-art .jar:nth-child(2) span { height: 37.5%; }
+.film-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+@media (max-width: 600px) { .film-pair { grid-template-columns: 1fr; } }

@@ -6,10 +6,10 @@
 
 // strength: 1 = Soft, 2 = Medium, 3 = Strong. seasonal: shows a "Limited" tag.
 export const SCENTS = {
-  winterscape: { name: "Winterscape",     strength: 3, note: "Crisp, wintry and fresh — the hush after the first snowfall." },
-  amber:       { name: "Sensual Amber",   strength: 3, note: "Rich, warm and enveloping. Our warmest scent." },
-  driftwood:   { name: "Driftwood Amber", strength: 1, note: "A soft, barely-there warmth. Made for small spaces and fragrance-sensitive homes — it sets a mood rather than filling a room. Love a strong throw? Choose Sensual Amber." },
-  pumpkin:     { name: "Pumpkin Caramel", strength: 0, seasonal: true, note: "Limited seasonal release — creamy pumpkin, warm spice and caramelized sugar. Available while this batch lasts." }
+  winterscape: { name: "Winterscape",     strength: 3, note: "The world goes quiet. Crisp, wintry and fresh — the hush after the first snowfall." },
+  amber:       { name: "Sensual Amber",   strength: 3, note: "Stay awhile. Rich, warm and enveloping. Our warmest scent." },
+  driftwood:   { name: "Amber & Driftwood", strength: 1, note: "Slow days by the water. A soft, barely-there warmth. Made for small spaces and fragrance-sensitive homes — it sets a mood rather than filling a room. Love a strong throw? Choose Sensual Amber." },
+  pumpkin:     { name: "Pumpkin Caramel", strength: 0, seasonal: true, note: "Sweater weather. Limited seasonal release — creamy pumpkin, warm spice and caramelized sugar. Available while this batch lasts." }
 };
 
 export const VESSELS = { clear: "Clear", black: "Black", frosted: "Frosted" };
@@ -31,15 +31,15 @@ export const LEAD_DAYS = 7;
 /* price in dollars. grams = item weight incl. its own wrapping (ESTIMATE until weighed).
    multi = surcharge for multi-colour (null = not offered). */
 export const PRODUCTS = [
-  { id: "signature",  section: "candles", name: "Signature Candle",  size: "15 oz", price: 49.95, grams: 950,  img: "media/card-signature.jpg", video: "media/card-signature.mp4", shown: "Pumpkin Caramel",
+  { id: "signature",  section: "candles", name: "Signature Candle",  size: "15 oz", price: 49.95, grams: 950,  img: "media/shop-signature.jpg", shown: "Winterscape",
     desc: "Our statement vessel. Crackling wood wick, hand-poured coconut wax blend.", vessels: ["black", "frosted"], wax: true, multi: 5 },
-  { id: "apothecary", section: "candles", name: "Apothecary Candle", size: "13 oz", price: 44.95, grams: 800,  img: null,
+  { id: "apothecary", section: "candles", name: "Apothecary Candle", size: "13 oz", price: 44.95, grams: 800,  img: "media/shop-apothecary.jpg", shown: "Sensual Amber",
     desc: "A generous apothecary jar with a crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
-  { id: "lux9",       section: "candles", name: "LUX Candle",        size: "9 oz",  price: 34.95, grams: 570,  img: "media/card-lux9.jpg", video: "media/card-lux9.mp4", shown: "Pumpkin Caramel",
+  { id: "lux9",       section: "candles", name: "LUX Candle",        size: "9 oz",  price: 34.95, grams: 570,  img: "media/shop-lux9.jpg", shown: "Amber & Driftwood",
     desc: "Our everyday luxury — sleek vessel, crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
-  { id: "madison8",   section: "candles", name: "Madison Candle",    size: "8 oz",  price: 32.95, grams: 450,  img: "media/card-madison8.jpg", video: "media/card-madison8.mp4", shown: "Pumpkin Caramel",
+  { id: "madison8",   section: "candles", name: "Madison Candle",    size: "8 oz",  price: 32.95, grams: 450,  img: "media/shop-madison8.jpg", shown: "Winterscape",
     desc: "A classic jar with a crackling wood wick. Lovely for gifting.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
-  { id: "mini4",      section: "candles", name: "Mini Candle",       size: "4 oz",  price: 15.95, grams: 300,  img: "media/card-mini4.jpg", video: "media/card-mini4.mp4", shown: "Pumpkin Caramel",
+  { id: "mini4",      section: "candles", name: "Mini Candle",       size: "4 oz",  price: 15.95, grams: 300,  img: "media/shop-mini4.jpg", shown: "Pumpkin Caramel",
     desc: "Small but mighty — a little ceremony, crackling wood wick and all.", vessels: ["clear", "black", "frosted"], wax: true, multi: 3 },
 
   { id: "ritual9",  section: "ritual", name: "The Luxury Ritual Box",       size: "9 oz",  price: 125, grams: 1400, img: "gift-box.jpeg",
@@ -49,15 +49,15 @@ export const PRODUCTS = [
     desc: "15 oz wood-wick candle · 2 glass tealight holders · 2 tealights · botanical bundle · ritual matches · presentation box in white or rose gold.",
     vessels: ["black", "frosted"], wax: true, multi: null, box: ["white", "rosegold"] },
 
-  { id: "tea3",    section: "small", name: "Tealights", size: "3-pack", price: 5.95,  grams: 100, img: "media/card-tea3.jpg", video: "media/card-tea3.mp4", shown: "Pumpkin Caramel",
+  { id: "tea3",    section: "small", name: "Tealights", size: "3-pack", price: 5.95,  grams: 100, img: "media/shop-tea3.jpg",
     desc: "Three hand-poured tealights in a clear gift box.", vessels: null, wax: false, multi: null },
-  { id: "tea6",    section: "small", name: "Tealights", size: "6-pack", price: 10.95, grams: 180, img: "media/card-tea6.jpg", video: "media/card-tea6.mp4", shown: "Pumpkin Caramel",
+  { id: "tea6",    section: "small", name: "Tealights", size: "6-pack", price: 10.95, grams: 180, img: "media/shop-tea6.jpg",
     desc: "Six hand-poured tealights in a kraft window box.", vessels: null, wax: false, multi: null },
-  { id: "melt6",   section: "small", name: "Wax Melts", size: "6 cubes", price: 8.95, grams: 150, img: "media/card-melt6.jpg", video: "media/card-melt6.mp4", shown: "Pumpkin Caramel",
+  { id: "melt6",   section: "small", name: "Wax Melts", size: "6 cubes", price: 8.95, grams: 150, img: "media/shop-melt6.jpg",
     desc: "Six-cube clamshell. Pop one in your warmer — no flame needed.", vessels: null, wax: false, multi: null },
-  { id: "meltpie", section: "small", name: "Wax Melts", size: "Round · 6 wedges", price: 8.95, grams: 150, img: "media/card-meltpie.jpg", video: "media/card-meltpie.mp4", shown: "Pumpkin Caramel",
+  { id: "meltpie", section: "small", name: "Wax Melts", size: "Round · 6 wedges", price: 8.95, grams: 150, img: "media/shop-meltpie.jpg",
     desc: "Our round 'pie' clamshell — six snap-off wedges.", vessels: null, wax: false, multi: null },
-  { id: "melt8",   section: "small", name: "Wax Melts", size: "8 cubes", price: 11.95, grams: 200, img: null,
+  { id: "melt8",   section: "small", name: "Wax Melts", size: "8 cubes", price: 11.95, grams: 200, img: "media/shop-melt8.jpg",
     desc: "Eight-cube clamshell for the melt devotees.", vessels: null, wax: false, multi: null }
 ];
 
