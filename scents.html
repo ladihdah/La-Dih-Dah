@@ -30,21 +30,23 @@
 
 <div class="page-banner">
   <div class="eyebrow">THE SCENT EXPERIENCE</div>
-  <h1 class="title" style="font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.2rem);">Two Moods, One Ritual</h1>
+  <h1 class="title" style="font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.2rem);">Find Your Scent</h1>
+  <p class="strength-key">Scent strength: <span>●●● Strong</span> · <span>●●○ Medium</span> · <span>●○○ Soft</span></p>
 </div>
 
 <section>
   <div class="wrap">
     <div class="split">
       <div class="split-img">
-        <img src="winterscape-white-cozy.png" alt="Winterscape candle">
+        <video class="film" src="media/winterscape-film.mp4" poster="media/winterscape-film.jpg" autoplay muted loop playsinline></video>
       </div>
       <div>
-        <div class="eyebrow">FRESH · WOODSY · COMFORTING</div>
+        <div class="eyebrow">SIGNATURE SCENT · FRESH · WOODSY</div>
         <h2 class="title">Winterscape</h2>
+        <div class="strength-tag">●●● Strong</div>
         <p class="letter" style="font-style:normal;font-size:1.05rem;opacity:0.85;">The world goes quiet.</p>
-        <p class="intro">Crisp winter air, snow-covered woods and the comforting warmth of home. Fresh and atmospheric without feeling overly sweet — the hush that arrives after the first snowfall.</p>
-        <p class="card-desc" style="font-size:0.85rem;letter-spacing:0.03em;">Crisp bergamot · iced rhubarb · winter jasmine · white lavender · benzoin resin · sandalwood</p>
+        <p class="intro">Crisp winter air, snow-capped pines and the comforting warmth of home underneath. Fresh and atmospheric, with a soft caramel-and-sandalwood glow as it settles — the hush that arrives after the first snowfall.</p>
+        <p class="card-desc" style="font-size:0.85rem;letter-spacing:0.03em;"><strong>Top:</strong> crisp bergamot · iced rhubarb · blue leaf eucalyptus · snow-capped pines<br><strong>Heart:</strong> winter jasmine · white lavender · white maple<br><strong>Base:</strong> benzoin resin · caramel · sandalwood · vetiver · oakmoss · amber · vanilla</p>
         <p style="font-family:var(--serif);font-style:italic;color:var(--gold);margin-top:20px;">For cold nights, warm rooms and nowhere else you need to be.</p>
       </div>
     </div>
@@ -55,17 +57,41 @@
   <div class="wrap">
     <div class="split reverse">
       <div>
-        <div class="eyebrow">WARM · RICH · INTIMATE</div>
+        <div class="eyebrow">SIGNATURE SCENT · WARM · INTIMATE</div>
         <h2 class="title">Sensual Amber</h2>
+        <div class="strength-tag">●●● Strong · our warmest scent</div>
         <p class="letter" style="font-style:normal;font-size:1.05rem;opacity:0.85;">Stay awhile.</p>
-        <p class="intro">Warm, enveloping and quietly seductive. A soft, sophisticated warmth fills the room — rich and intimate rather than overpowering. Made for low lights, slow evenings and moments you do not want to rush.</p>
-        <p class="card-desc" style="font-size:0.85rem;letter-spacing:0.03em;">Forest fruits · plum · bergamot · orange blossom · white rose · lotus · amber · vanilla · musk</p>
+        <p class="intro">Rich, warm and enveloping. Dark fruit and soft florals melt into a deep amber-vanilla glow that wraps the whole room. Made for low lights, slow evenings and moments you do not want to rush.</p>
+        <p class="card-desc" style="font-size:0.85rem;letter-spacing:0.03em;"><strong>Top:</strong> forest fruits · plum · bergamot<br><strong>Heart:</strong> orange blossom · white rose · lotus<br><strong>Base:</strong> amber · vanilla · musk</p>
         <p style="font-family:var(--serif);font-style:italic;color:var(--gold);margin-top:20px;">Dim the lights. Light the candle. Stay awhile.</p>
       </div>
       <div class="split-img">
-        <img src="sensual-amber-grid.png" alt="Sensual Amber candle">
+        <video class="film" src="media/sensual-amber-film.mp4" poster="media/sensual-amber-film.jpg" autoplay muted loop playsinline></video>
       </div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:760px;">
+    <div class="section-head center">
+      <div class="eyebrow">SOFT · AIRY · GENTLE</div>
+      <h2 class="title">Driftwood Amber</h2>
+      <div class="strength-tag">●○○ Soft scent</div>
+      <p class="intro">A quiet, barely-there warmth — bright citrus, soft florals and sun-bleached driftwood over amber and white musk. This one is <strong>intentionally gentle</strong>: it sets a mood rather than filling a room. Lovely for bedrooms, small spaces and anyone sensitive to fragrance.</p>
+      <p class="card-desc" style="font-size:0.85rem;"><strong>Top:</strong> lemon · orange<br><strong>Heart:</strong> beach lily lotus · dewy cyclamen<br><strong>Base:</strong> amber · driftwood · white musk</p>
+      <p class="card-desc" style="font-size:0.85rem;"><em>Prefer a strong scent throw? Choose Sensual Amber or Winterscape.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="seasonal">
+  <video class="seasonal-bg" src="media/pumpkin-caramel-loop.mp4" poster="media/pumpkin-caramel-loop.jpg" autoplay muted loop playsinline></video>
+  <div class="wrap seasonal-inner">
+    <div class="eyebrow">LIMITED SEASONAL RELEASE</div>
+    <h2 class="title">Pumpkin Caramel</h2>
+    <p class="intro">Creamy pumpkin, ground cinnamon, cardamom and clove, finished with French vanilla and caramelized sugar. Here for the season only.</p>
+    <a href="shop.html#seasonal" class="btn btn-light">Shop the season</a>
   </div>
 </section>
 
@@ -131,5 +157,6 @@
     else { audio.pause(); btn.classList.remove("playing"); }
   });
 </script>
+<script src="site.js"></script>
 </body>
 </html>

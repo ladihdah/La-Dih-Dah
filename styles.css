@@ -423,3 +423,48 @@ footer {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ---------- Shop picker ---------- */
+button.buy-link { background: none; border: none; border-bottom: 1px solid var(--gold); font-family: var(--sans); cursor: pointer; padding: 0 0 2px; }
+.from { font-size: 0.8rem; font-family: var(--sans); opacity: 0.6; }
+.strength-key { font-size: 0.82rem; letter-spacing: 0.04em; opacity: 0.75; margin-top: 14px; }
+.strength-key span { color: var(--gold); white-space: nowrap; }
+.picker { border: none; padding: 34px 30px 28px; max-width: 520px; width: calc(100% - 24px); background: var(--cream); color: var(--charcoal); max-height: 92vh; overflow-y: auto; }
+.picker::backdrop { background: rgba(30,28,25,0.55); }
+.picker-close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--charcoal); }
+.opt-label { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin: 20px 0 8px; }
+.opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { font-family: var(--sans); font-size: 0.85rem; padding: 8px 14px; border: 1px solid var(--line); background: transparent; cursor: pointer; color: var(--charcoal); }
+.pill.on { border-color: var(--charcoal); background: var(--charcoal); color: var(--cream); }
+.pill .dots { color: var(--gold); letter-spacing: 1px; font-size: 0.75rem; }
+.pill.on .dots { color: var(--gold-soft); }
+.pill .ltd { font-style: normal; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--clay); }
+.swatch { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--cream); box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
+.swatch.on { box-shadow: 0 0 0 2px var(--charcoal); }
+.wax-name { font-size: 0.85rem; margin-top: 6px; min-height: 1.2em; }
+.scent-note, .disclosure { font-size: 0.85rem; line-height: 1.55; padding: 12px 14px; margin-top: 10px; background: var(--cream-deep); border-left: 3px solid var(--gold); }
+.scent-note.soft { border-left-color: var(--clay); }
+.disclosure { border-left-color: var(--clay); }
+.disclosure.flash { animation: flash 0.6s ease; }
+@keyframes flash { from { background: #F3DDC4; } to { background: var(--cream-deep); } }
+.ack { display: flex; gap: 10px; align-items: flex-start; font-size: 0.85rem; margin-top: 18px; cursor: pointer; }
+.ack input { margin-top: 4px; accent-color: var(--charcoal); width: 18px; height: 18px; flex-shrink: 0; }
+.picker-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 16px; }
+.picker-foot .btn { cursor: pointer; background: transparent; font-family: var(--sans); }
+.picker-foot .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.fine { font-size: 0.75rem; opacity: 0.65; margin: 10px 0 0; }
+
+/* ---------- Video ---------- */
+.film { width: 100%; display: block; background: #000; }
+.seasonal { position: relative; overflow: hidden; color: var(--cream); padding: 120px 0; }
+.seasonal-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.seasonal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,20,15,0.75), rgba(30,20,15,0.15)); }
+.seasonal-inner { position: relative; z-index: 1; max-width: 1140px; }
+.seasonal-inner .title, .seasonal-inner .intro { max-width: 480px; color: var(--cream); }
+.seasonal-inner .eyebrow { color: var(--gold-soft); }
+
+/* ---------- Language toggle ---------- */
+.lang-btn { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.1em; background: none; border: 1px solid var(--gold); color: var(--gold); padding: 3px 9px; cursor: pointer; }
+.lang-toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--charcoal); color: var(--cream); padding: 12px 20px; font-size: 0.9rem; z-index: 60; opacity: 0; transition: opacity 0.3s; pointer-events: none; text-align: center; }
+.lang-toast.show { opacity: 1; }
+.strength-tag { display: inline-block; font-size: 0.8rem; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 10px; }
