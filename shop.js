@@ -32,15 +32,15 @@ const LEAD_DAYS = 7;
 // multi: extra charge for multi-colour (null = not offered). box: gift box colours.
 const PRODUCTS = [
   // Candles
-  { id: "signature",  section: "candles", name: "Signature Candle", size: "15 oz", price: 49.95, img: "media/winterscape-film.jpg",
+  { id: "signature",  section: "candles", name: "Signature Candle", size: "15 oz", price: 49.95, img: "media/card-signature.jpg", video: "media/card-signature.mp4", shown: "Pumpkin Caramel",
     desc: "Our statement vessel. Crackling wood wick, hand-poured coconut wax blend.", vessels: ["black", "frosted"], wax: true, multi: 5 },
   { id: "apothecary", section: "candles", name: "Apothecary Candle", size: "13 oz", price: 44.95, img: "hand-poured.jpeg",
     desc: "A generous apothecary jar with a crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
-  { id: "lux9",       section: "candles", name: "LUX Candle", size: "9 oz", price: 34.95, img: "winterscape-black-cozy.png",
+  { id: "lux9",       section: "candles", name: "LUX Candle", size: "9 oz", price: 34.95, img: "media/card-lux9.jpg", video: "media/card-lux9.mp4", shown: "Pumpkin Caramel",
     desc: "Our everyday luxury — sleek vessel, crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
-  { id: "madison8",   section: "candles", name: "Madison Candle", size: "8 oz", price: 32.95, img: "winterscape-white-cozy.png",
+  { id: "madison8",   section: "candles", name: "Madison Candle", size: "8 oz", price: 32.95, img: "media/card-madison8.jpg", video: "media/card-madison8.mp4", shown: "Pumpkin Caramel",
     desc: "A classic jar with a crackling wood wick. Lovely for gifting.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
-  { id: "mini4",      section: "candles", name: "Mini Candle", size: "4 oz", price: 15.95, img: "media/sensual-amber-film.jpg",
+  { id: "mini4",      section: "candles", name: "Mini Candle", size: "4 oz", price: 15.95, img: "media/card-mini4.jpg", video: "media/card-mini4.mp4", shown: "Pumpkin Caramel",
     desc: "Small but mighty — a little ceremony, crackling wood wick and all.", vessels: ["clear", "black", "frosted"], wax: true, multi: 3 },
 
   // Ritual boxes
@@ -52,13 +52,13 @@ const PRODUCTS = [
     vessels: ["black", "frosted"], wax: true, multi: null, box: ["white", "rose gold"] },
 
   // Small rituals
-  { id: "tea3",    section: "small", name: "Tealights", size: "3-pack", price: 5.95,  img: "media/tealights-3pack.jpg",
+  { id: "tea3",    section: "small", name: "Tealights", size: "3-pack", price: 5.95,  img: "media/card-tea3.jpg", video: "media/card-tea3.mp4", shown: "Pumpkin Caramel",
     desc: "Three hand-poured tealights in a clear gift box.", vessels: null, wax: false, multi: null },
-  { id: "tea6",    section: "small", name: "Tealights", size: "6-pack", price: 10.95, img: "media/tealights-6pack.jpg",
+  { id: "tea6",    section: "small", name: "Tealights", size: "6-pack", price: 10.95, img: "media/card-tea6.jpg", video: "media/card-tea6.mp4", shown: "Pumpkin Caramel",
     desc: "Six hand-poured tealights in a kraft window box.", vessels: null, wax: false, multi: null },
-  { id: "melt6",   section: "small", name: "Wax Melts", size: "6 cubes", price: 8.95, img: "media/melts-cubes.jpg",
+  { id: "melt6",   section: "small", name: "Wax Melts", size: "6 cubes", price: 8.95, img: "media/card-melt6.jpg", video: "media/card-melt6.mp4", shown: "Pumpkin Caramel",
     desc: "Six-cube clamshell. Pop one in your warmer — no flame needed.", vessels: null, wax: false, multi: null },
-  { id: "meltpie", section: "small", name: "Wax Melts", size: "Round · 6 wedges", price: 8.95, img: "media/melts-round.jpg",
+  { id: "meltpie", section: "small", name: "Wax Melts", size: "Round · 6 wedges", price: 8.95, img: "media/card-meltpie.jpg", video: "media/card-meltpie.mp4", shown: "Pumpkin Caramel",
     desc: "Our round 'pie' clamshell — six snap-off wedges.", vessels: null, wax: false, multi: null },
   { id: "melt8",   section: "small", name: "Wax Melts", size: "8 cubes", price: 11.95, img: "media/melts-cubes.jpg",
     desc: "Eight-cube clamshell for the melt devotees.", vessels: null, wax: false, multi: null }
@@ -84,7 +84,9 @@ const strengthLabel = n => ["", "Soft", "Medium", "Strong"][n] || "";
 function card(p) {
   const from = p.multi ? `<span class="from">from</span> ` : "";
   return `<div class="card">
-    <div class="thumb"><img src="${p.img}" alt="${p.name} ${p.size}" loading="lazy"></div>
+    <div class="thumb">${p.video
+      ? `<video src="${p.video}" poster="${p.img}" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} ${p.size}"></video>`
+      : `<img src="${p.img}" alt="${p.name} ${p.size}" loading="lazy">`}${p.shown ? `<span class="shown-in">Shown in ${p.shown}</span>` : ""}</div>
     <div class="card-body">
       <div class="card-tag">${p.size}</div>
       <h3 class="card-title">${p.name}</h3>
