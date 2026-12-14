@@ -1,0 +1,5 @@
+# Cloudflare checkout server (not the website — the website stays on GitHub Pages)
+name = "la-dih-dah-checkout"
+main = "checkout-worker/worker.js"
+compatibility_date = "2026-12-01"
+# Secret set in the Cloudflare dashboard, never here: STRIPE_SECRET_KEY
