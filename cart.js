@@ -3,7 +3,7 @@ import { linePrice } from "./catalog.js";
 
 export const CONFIG = {
   // Filled in once the Cloudflare checkout worker and Stripe key are set up.
-  WORKER_URL: "",          // e.g. "https://la-dih-dah-checkout.YOURNAME.workers.dev"
+  WORKER_URL: "https://la-dih-dah-checkout.small-dust-0910.workers.dev",
   STRIPE_PUBLISHABLE_KEY: "", // starts with pk_live_ (safe to be public)
   ORDER_EMAIL: "info@la-dih-dah.com"
 };
