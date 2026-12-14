@@ -69,7 +69,7 @@ async function createCheckout(req, env) {
     });
     if (i < 40) metadata["item_" + (i + 1)] = `${lp.qty} x ${lp.product.name} ${lp.product.size} | ${details}`.slice(0, 500);
   }
-  if (grams > 4700) return json(req, { error: "This order is too heavy for one parcel — please email info@la-dih-dah.com" }, 400);
+  if (grams > 6500) return json(req, { error: "This order is too heavy for one parcel — please email info@la-dih-dah.com" }, 400);
   metadata.grams = String(grams);
   metadata.subtotal = subtotal.toFixed(2);
 

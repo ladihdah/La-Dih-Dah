@@ -84,7 +84,8 @@ export const SHIPPING = {
     { upTo: 1000, ON: 15.95, ATL: 21.95, PRA: 24.95, BC: 28.95, NOR: 39.95 },
     { upTo: 2000, ON: 17.95, ATL: 24.95, PRA: 27.95, BC: 31.95, NOR: 49.95 },
     { upTo: 3000, ON: 19.95, ATL: 27.95, PRA: 31.95, BC: 35.95, NOR: 59.95 },
-    { upTo: 5000, ON: 22.95, ATL: 32.95, PRA: 37.95, BC: 42.95, NOR: 74.95 }
+    { upTo: 5000, ON: 22.95, ATL: 32.95, PRA: 37.95, BC: 42.95, NOR: 74.95 },
+    { upTo: 6810, ON: 26.95, ATL: 38.95, PRA: 44.95, BC: 50.95, NOR: 89.95 }   // up to 15 lb (estimate)
   ],
   label: "Canada Post Regular Parcel · tracked",
   days: { ON: [2, 4], ATL: [3, 6], PRA: [4, 7], BC: [5, 8], NOR: [7, 14] }
