@@ -42,10 +42,10 @@ export const PRODUCTS = [
   { id: "mini4",      section: "candles", name: "Mini Candle",       size: "4 oz",  price: 15.95, grams: 300,  img: "media/shop-mini4.jpg", shown: "Pumpkin Caramel",
     desc: "Small but mighty — a little ceremony, crackling wood wick and all.", vessels: ["clear", "black", "frosted"], wax: true, multi: 3 },
 
-  { id: "ritual9",  section: "ritual", name: "The Luxury Ritual Box",       size: "9 oz",  price: 125, grams: 1400, img: "gift-box.jpeg",
+  { id: "ritual9",  section: "ritual", name: "The Luxury Ritual Box",       size: "9 oz",  price: 125, grams: 1400, img: "media/shop-ritual.jpg", shownLabel: "Shown: white box · yours comes in blue",
     desc: "9 oz wood-wick candle · 2 glass tealight holders · 2 tealights · botanical bundle · ritual matches · blue presentation box.",
     vessels: ["clear", "black", "frosted"], wax: true, multi: null, box: ["blue"] },
-  { id: "ritual15", section: "ritual", name: "The Grand Luxury Ritual Box", size: "15 oz", price: 145, grams: 1900, img: "gift-box.jpeg",
+  { id: "ritual15", section: "ritual", name: "The Grand Luxury Ritual Box", size: "15 oz", price: 145, grams: 1900, img: "media/shop-ritual.jpg", shownLabel: "Shown in the white gift box",
     desc: "15 oz wood-wick candle · 2 glass tealight holders · 2 tealights · botanical bundle · ritual matches · presentation box in white or rose gold.",
     vessels: ["black", "frosted"], wax: true, multi: null, box: ["white", "rosegold"] },
 

@@ -16,7 +16,7 @@ function card(p) {
     ? `<video src="${p.video}" poster="${p.img}" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} ${p.size}"></video>`
     : `<img src="${p.img}" alt="${p.name} ${p.size}" loading="lazy">`;
   return `<div class="card">
-    <div class="thumb">${media}${p.shown ? `<span class="shown-in">Shown in ${p.shown}</span>` : ""}</div>
+    <div class="thumb">${media}${p.shownLabel || p.shown ? `<span class="shown-in">${p.shownLabel || "Shown in " + p.shown}</span>` : ""}</div>
     <div class="card-body">
       <div class="card-tag">${p.size}</div>
       <h3 class="card-title">${p.name}</h3>
