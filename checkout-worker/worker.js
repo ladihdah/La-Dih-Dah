@@ -108,6 +108,26 @@ async function updateShipping(req, env) {
   return json(req, { type: "object", value: { succeeded: true } });
 }
 
+/* Newsletter signup. Stored in the Cloudflare KV namespace bound as SUBSCRIBERS.
+   Each record keeps proof of consent (CASL): date, exact wording shown, and the page. No IP address is kept. */
+async function subscribe(req, env) {
+  if (!env.SUBSCRIBERS) return json(req, { ok: false, error: "Signup isn't switched on yet" }, 503);
+  const b = await req.json().catch(() => ({}));
+  if (b.website) return json(req, { ok: true });                       // bot trap: pretend success
+  const email = String(b.email || "").trim().toLowerCase().slice(0, 200);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(req, { ok: false, error: "Invalid email" }, 400);
+  if (b.consent !== true) return json(req, { ok: false, error: "Consent is required" }, 400);
+  const record = {
+    email, name: String(b.name || "").trim().slice(0, 60),
+    consented_at: new Date().toISOString(),
+    consent_text: String(b.consent_text || "").slice(0, 300),
+    page: String(b.page || "").slice(0, 100),
+    status: "subscribed"
+  };
+  await env.SUBSCRIBERS.put("sub:" + email, JSON.stringify(record));
+  return json(req, { ok: true });
+}
+
 async function status(req, env) {
   const id = new URL(req.url).searchParams.get("session_id") || "";
   if (!/^cs_[A-Za-z0-9_]+$/.test(id)) return json(req, { status: "unknown" }, 400);
@@ -123,6 +143,7 @@ export default {
       if (req.method === "POST" && pathname === "/create-checkout") return await createCheckout(req, env);
       if (req.method === "POST" && pathname === "/shipping") return await updateShipping(req, env);
       if (req.method === "GET" && pathname === "/status") return await status(req, env);
+      if (req.method === "POST" && pathname === "/subscribe") return await subscribe(req, env);
       return json(req, { ok: true, service: "la-dih-dah checkout" });
     } catch (e) {
       return json(req, { type: "error", error: e.message, message: "Something went wrong — please try again." }, 500);

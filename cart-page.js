@@ -108,8 +108,15 @@ async function startCheckout() {
 
 render();
 document.addEventListener("cart:change", render);
-$("#checkout-btn").onclick = startCheckout;
-$("#email-order").onclick = mailtoOrder;
+const agreeBox = $("#agree");
+const syncAgree = () => { $("#checkout-btn").disabled = !agreeBox.checked; };
+agreeBox.addEventListener("change", () => { syncAgree(); if (agreeBox.checked) $("#checkout-error").textContent = ""; });
+syncAgree();
+$("#checkout-btn").onclick = () => {
+  if (!agreeBox.checked) { $("#checkout-error").textContent = "Please tick the box to confirm you've read our policies."; return; }
+  return startCheckout();
+};
+$("#email-order").onclick = () => agreeBox.checked ? mailtoOrder() : ($("#checkout-error").textContent = "Please tick the box to confirm you've read our policies.");
 $("#back-to-bag").onclick = () => location.reload();
 if (!CONFIG.WORKER_URL) {
   $("#checkout-btn").textContent = "Send order request";

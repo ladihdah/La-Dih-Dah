@@ -68,8 +68,8 @@
   <div class="wrap">
     <div class="grid" style="grid-template-columns:repeat(4,1fr);text-align:center;gap:20px;">
       <div>
-        <div style="font-size:1.4rem;color:var(--gold);margin-bottom:10px;">🌿</div>
-        <div style="font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;">Natural Ingredients</div>
+        <div style="font-size:1.4rem;color:var(--gold);margin-bottom:10px;">🔥</div>
+        <div style="font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;">Crackling Wood Wicks</div>
       </div>
       <div>
         <div style="font-size:1.4rem;color:var(--gold);margin-bottom:10px;">🪔</div>
@@ -115,7 +115,7 @@
         <div class="card-body">
           <div class="card-tag">15 oz</div>
           <h3 class="card-title">Signature Candle</h3>
-          <p class="card-desc">Crackling wood wick · hand-poured coconut wax blend</p>
+          <p class="card-desc">Crackling wood wick · hand-poured premium wax blend</p>
           <div class="card-foot">
             <span class="price">$49.95</span>
             <a href="shop.html" class="buy-link">View →</a>
@@ -127,7 +127,7 @@
         <div class="card-body">
           <div class="card-tag">13 oz</div>
           <h3 class="card-title">Apothecary Candle</h3>
-          <p class="card-desc">Crackling wood wick · hand-poured coconut wax blend</p>
+          <p class="card-desc">Crackling wood wick · hand-poured premium wax blend</p>
           <div class="card-foot">
             <span class="price">$44.95</span>
             <a href="shop.html" class="buy-link">View →</a>
@@ -182,9 +182,16 @@
     <div class="eyebrow">JOIN THE RITUAL</div>
     <h2 class="title" style="font-size:1.9rem;">Be first to know</h2>
     <p class="intro" style="max-width:440px;margin:0 auto 26px;opacity:0.85;">New scents, market dates, and early access to limited batches — straight to your inbox.</p>
-    <form style="display:flex;gap:10px;max-width:400px;margin:0 auto;flex-wrap:wrap;justify-content:center;" onsubmit="return false;">
-      <input type="email" placeholder="Your email" required style="flex:1;min-width:200px;padding:14px 16px;background:transparent;border:1px solid rgba(246,241,231,0.4);color:var(--cream);font-family:var(--sans);">
+    <form class="signup" data-endpoint="https://la-dih-dah-checkout.small-dust-0910.workers.dev/subscribe" novalidate>
+      <div class="signup-row">
+        <input type="text" name="name" placeholder="First name (optional)" autocomplete="given-name" maxlength="60">
+        <input type="email" name="email" placeholder="Your email" required autocomplete="email" maxlength="200">
+      </div>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="signup-consent"><input type="checkbox" name="consent" required> Yes, I'd like emails from La-Dih-Dah about new scents, market dates and offers. I can unsubscribe at any time.</label>
       <button type="submit" class="btn btn-light">Subscribe</button>
+      <p class="signup-msg" role="status"></p>
+      <p class="signup-id">La-Dih-Dah · Rockland, Ontario · info@la-dih-dah.com · 289-894-1262 · <a href="privacy.html">Privacy Policy</a></p>
     </form>
   </div>
 </section>
@@ -211,6 +218,7 @@
           <li><a href="care-contact.html">Candle Care</a></li>
           <li><a href="care-contact.html">Contact</a></li>
           <li><a href="policies.html">Shipping &amp; Policies</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
         </ul>
       </div>
     </div>

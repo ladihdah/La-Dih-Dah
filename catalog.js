@@ -32,7 +32,7 @@ export const LEAD_DAYS = 7;
    multi = surcharge for multi-colour (null = not offered). */
 export const PRODUCTS = [
   { id: "signature",  section: "candles", name: "Signature Candle",  size: "15 oz", price: 49.95, grams: 1550,  img: "media/shop-signature.jpg", shown: "Winterscape",
-    desc: "Our statement vessel. Crackling wood wick, hand-poured coconut wax blend.", vessels: ["black", "frosted"], wax: true, multi: 5 },
+    desc: "Our statement vessel. Crackling wood wick, hand-poured premium wax blend.", vessels: ["black", "frosted"], wax: true, multi: 5 },
   { id: "apothecary", section: "candles", name: "Apothecary Candle", size: "13 oz", price: 44.95, grams: 1100,  img: "media/shop-apothecary.jpg", shown: "Sensual Amber",
     desc: "A generous apothecary jar with a crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
   { id: "lux9",       section: "candles", name: "LUX Candle",        size: "9 oz",  price: 34.95, grams: 1100,  img: "media/shop-lux9.jpg", shown: "Amber & Driftwood",

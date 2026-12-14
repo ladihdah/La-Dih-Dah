@@ -41,3 +41,28 @@ document.addEventListener("DOMContentLoaded", () => {
     toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 3200);
   });
 });
+
+/* Newsletter signup → checkout worker (/subscribe). Consent is recorded with the date and wording. */
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("form.signup").forEach(form => {
+    const msg = form.querySelector(".signup-msg");
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const f = n => form.elements.namedItem(n);
+      const email = f("email").value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Please enter a valid email address."; return; }
+      if (!f("consent").checked) { msg.textContent = "Please tick the box to say you'd like our emails."; return; }
+      const btn = form.querySelector("button"); btn.disabled = true; msg.textContent = "Signing you up…";
+      try {
+        const r = await fetch(form.dataset.endpoint, { method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ email, name: f("name").value.trim(), consent: true, website: f("website").value,
+            consent_text: form.querySelector(".signup-consent").textContent.trim(), page: location.pathname }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.ok) throw new Error(d.error || "failed");
+        form.reset(); msg.textContent = "Thank you! You're on the list.";
+      } catch {
+        msg.innerHTML = 'Sorry, that didn\'t work. Email <a href="mailto:info@la-dih-dah.com?subject=Please%20add%20me%20to%20your%20list">info@la-dih-dah.com</a> and we\'ll add you.';
+      } finally { btn.disabled = false; }
+    });
+  });
+});
