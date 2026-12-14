@@ -48,6 +48,8 @@ function rate(name, amount, min, max) {
   return { shipping_rate_data: {
     display_name: name, type: "fixed_amount",
     fixed_amount: { amount: cents(amount), currency: "cad" },
+    // Stripe Tax: shipping is taxed at the customer's GST/HST rate, added on top
+    tax_behavior: "exclusive", tax_code: "txcd_92010001",
     ...(min ? { delivery_estimate: { minimum: { unit: "business_day", value: min }, maximum: { unit: "business_day", value: max } } } : {})
   } };
 }
@@ -64,7 +66,7 @@ async function createCheckout(req, env) {
     const details = describe(item);
     line_items.push({
       quantity: lp.qty,
-      price_data: { currency: "cad", unit_amount: cents(lp.unit),
+      price_data: { currency: "cad", unit_amount: cents(lp.unit), tax_behavior: "exclusive",
         product_data: { name: `${lp.product.name} (${lp.product.size})`, description: details } }
     });
     if (i < 40) metadata["item_" + (i + 1)] = `${lp.qty} x ${lp.product.name} ${lp.product.size} | ${details}`.slice(0, 500);
@@ -77,6 +79,8 @@ async function createCheckout(req, env) {
     mode: "payment",
     ui_mode: "form",
     line_items,
+    // Stripe Tax works out GST/HST from the shipping address (13% ON, 14% NS, 15% NB/NL/PE, 5% elsewhere)
+    automatic_tax: { enabled: true },
     metadata,
     payment_intent_data: { metadata },
     shipping_address_collection: { allowed_countries: ["CA"] },
