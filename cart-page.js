@@ -33,8 +33,14 @@ function render() {
   $("#bag-summary").hidden = false;
   $("#subtotal").textContent = money(subtotal);
   const on = shippingQuote("ON", grams, subtotal), bc = shippingQuote("BC", grams, subtotal);
-  $("#ship-est").textContent = on.error ? on.error : `${money(on.amount)} (Ontario) to ${money(bc.amount)} (BC) — exact price at checkout`;
-  if (SHIPPING.freeOver) $("#free-note").textContent = subtotal >= SHIPPING.freeOver ? "You've unlocked free shipping!" : `Free shipping on orders over ${money(SHIPPING.freeOver)}.`;
+  const fON = SHIPPING.freeOver.ON, fElse = SHIPPING.freeOver.BC;
+  $("#ship-est").textContent = on.error ? on.error
+    : subtotal >= fElse ? "Free shipping across Canada!"
+    : subtotal >= fON ? "Free in Ontario · elsewhere worked out at checkout"
+    : `${money(on.amount)} (Ontario) to ${money(bc.amount)} (BC) — exact price at checkout`;
+  $("#free-note").textContent = subtotal >= fElse ? "You've unlocked free shipping!"
+    : subtotal >= fON ? `Free shipping in Ontario unlocked! Elsewhere in Canada, free over ${money(fElse)}.`
+    : `Free shipping on orders over ${money(fON)} in Ontario, or over ${money(fElse)} elsewhere in Canada.`;
 }
 
 function mailtoOrder() {

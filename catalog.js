@@ -69,7 +69,7 @@ export const PRODUCTS = [
    in fuel surcharge doesn't come out of your pocket. */
 export const SHIPPING = {
   boxGrams: 300,
-  freeOver: null,          // e.g. 150 → free shipping on orders of $150+ (null = off)
+  freeOver: { ON: 75, ATL: 125, PRA: 125, BC: 125, NOR: 125 },  // product subtotal (before tax) for free shipping, by region
   blocked: { QC: "We're not shipping to Quebec just yet — bientôt! Please contact us at info@la-dih-dah.com." },
   regions: {
     ON: ["ON"],
@@ -128,12 +128,14 @@ export function shippingQuote(province, totalGrams, subtotal) {
   const row = SHIPPING.table.find(r => grams <= r.upTo);
   if (!row) return { error: "This order is too heavy for one parcel — please email info@la-dih-dah.com and we'll arrange shipping." };
   const [min, max] = SHIPPING.days[region];
-  if (SHIPPING.freeOver && subtotal >= SHIPPING.freeOver) return { amount: 0, label: "Free shipping · " + SHIPPING.label, min, max };
+  const free = SHIPPING.freeOver && SHIPPING.freeOver[region];
+  if (free && subtotal >= free) return { amount: 0, label: "Free shipping · " + SHIPPING.label, min, max };
   return { amount: row[region], label: SHIPPING.label, min, max };
 }
 
-export function maxShipping(totalGrams) {
+export function maxShipping(totalGrams, subtotal = 0) {
   const grams = totalGrams + SHIPPING.boxGrams;
   const row = SHIPPING.table.find(r => grams <= r.upTo) || SHIPPING.table[SHIPPING.table.length - 1];
-  return Math.max(...Object.keys(SHIPPING.regions).map(r => row[r]));
+  const free = r => SHIPPING.freeOver && SHIPPING.freeOver[r] && subtotal >= SHIPPING.freeOver[r];
+  return Math.max(...Object.keys(SHIPPING.regions).map(r => free(r) ? 0 : row[r]));
 }

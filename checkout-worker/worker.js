@@ -82,7 +82,7 @@ async function createCheckout(req, env) {
     shipping_address_collection: { allowed_countries: ["CA"] },
     // Placeholder until the address is entered: the highest rate for this weight,
     // so an order can never slip through with shipping undercharged.
-    shipping_options: [rate("Shipping — enter your address to update", maxShipping(grams))],
+    shipping_options: [rate("Shipping — enter your address to update", maxShipping(grams, subtotal))],
     phone_number_collection: { enabled: true },
     return_url: `${SITE}/order-complete.html?session_id={CHECKOUT_SESSION_ID}`
   });
