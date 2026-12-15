@@ -43,10 +43,10 @@ export const PRODUCTS = [
     desc: "Small but mighty — a little ceremony, crackling wood wick and all.", vessels: ["clear", "black", "frosted"], wax: true, multi: 3 },
 
   { id: "ritual9",  section: "ritual", name: "The Luxury Ritual Box",       size: "9 oz",  price: 125, grams: 1100, img: "media/shop-ritual.jpg", shownLabel: "Shown: white box · yours comes in blue",
-    desc: "9 oz wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · ritual matches · blue presentation box.",
+    desc: "9 oz wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · blue presentation box. (Ritual matches are included at our markets only — carriers can't ship matches.)",
     vessels: ["clear", "black", "frosted"], wax: true, multi: null, box: ["blue"] },
   { id: "ritual15", section: "ritual", name: "The Grand Luxury Ritual Box", size: "15 oz", price: 145, grams: 2000, img: "media/shop-ritual.jpg", shownLabel: "Shown in the white gift box",
-    desc: "15 oz wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · ritual matches · presentation box in white or rose gold.",
+    desc: "15 oz wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · presentation box in white or rose gold. (Ritual matches are included at our markets only — carriers can't ship matches.)",
     vessels: ["black", "frosted"], wax: true, multi: null, box: ["white", "rosegold"] },
 
   { id: "tea3",    section: "small", name: "Tealights", size: "3-pack", price: 5.95,  grams: 160, img: "media/shop-tea3.jpg",
