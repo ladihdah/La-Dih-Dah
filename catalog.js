@@ -31,7 +31,7 @@ export const LEAD_DAYS = 7;
 /* price in dollars. grams = item weight incl. its own wrapping. Set Dec 14 2026 from Lenka's rounded-up packed weights (packed lb minus the 300 g box).
    multi = surcharge for multi-colour (null = not offered). */
 export const PRODUCTS = [
-  { id: "signature",  section: "candles", name: "Signature Candle",  size: "15 oz", price: 49.95, grams: 1550,  img: "media/shop-signature.jpg", shown: "Winterscape",
+  { id: "signature",  section: "candles", name: "Signature Candle",  size: "15 oz", price: 49.95, grams: 1550,  img: null, shown: "Winterscape",  // no 15 oz photo yet (old photo was a 9 oz)
     desc: "Our statement vessel. Crackling wood wick, hand-poured premium wax blend.", vessels: ["black", "frosted"], wax: true, multi: 5 },
   { id: "apothecary", section: "candles", name: "Apothecary Candle", size: "13 oz", price: 44.95, grams: 1100,  img: "media/shop-apothecary.jpg", shown: "Sensual Amber",
     desc: "A generous apothecary jar with a crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
