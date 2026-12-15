@@ -1,5 +1,5 @@
 /* Bag page + embedded Stripe checkout */
-import { PRODUCTS, linePrice, describe, shippingQuote, SHIPPING } from "./catalog.js";
+import { PRODUCTS, linePrice, describe, shippingQuote, SHIPPING, orderHasCandle } from "./catalog.js";
 import { CONFIG, getCart, setQty } from "./cart.js";
 
 const $ = s => document.querySelector(s);
@@ -32,12 +32,13 @@ function render() {
   });
   $("#bag-summary").hidden = false;
   $("#subtotal").textContent = money(subtotal);
-  const on = shippingQuote("ON", grams, subtotal), bc = shippingQuote("BC", grams, subtotal);
+  const hasCandle = orderHasCandle(getCart());
+  const on = shippingQuote("ON", grams, subtotal, hasCandle);
   const fON = SHIPPING.freeOver.ON, fElse = SHIPPING.freeOver.BC;
   $("#ship-est").textContent = on.error ? on.error
     : subtotal >= fElse ? "Free shipping across Canada!"
     : subtotal >= fON ? "Free in Ontario · elsewhere worked out at checkout"
-    : `${money(on.amount)} (Ontario) to ${money(bc.amount)} (BC) — exact price at checkout`;
+    : `${money(on.amount)} flat anywhere in Canada (${money(SHIPPING.flat[hasCandle ? "candle" : "small"].NOR)} to the territories)`;
   $("#free-note").textContent = subtotal >= fElse ? "You've unlocked free shipping!"
     : subtotal >= fON ? `Free shipping in Ontario unlocked! Elsewhere in Canada, free over ${money(fElse)}.`
     : `Free shipping on orders over ${money(fON)} in Ontario, or over ${money(fElse)} elsewhere in Canada.`;

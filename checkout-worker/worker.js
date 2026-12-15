@@ -5,7 +5,7 @@
    - prices shipping from the customer's address + parcel weight
    Secret needed in Cloudflare:  STRIPE_SECRET_KEY  (restricted key)
    ========================================================= */
-import { linePrice, describe, shippingQuote, maxShipping } from "../catalog.js";
+import { linePrice, describe, shippingQuote, maxShipping, orderHasCandle } from "../catalog.js";
 
 const SITE = "https://la-dih-dah.com";
 const ALLOWED_ORIGINS = ["https://la-dih-dah.com", "https://www.la-dih-dah.com", "https://ladihdah.github.io"];
@@ -74,6 +74,8 @@ async function createCheckout(req, env) {
   if (grams > 6500) return json(req, { error: "This order is too heavy for one parcel — please email info@la-dih-dah.com" }, 400);
   metadata.grams = String(grams);
   metadata.subtotal = subtotal.toFixed(2);
+  const hasCandle = orderHasCandle(items);
+  metadata.candle = hasCandle ? "1" : "0";
 
   const session = await stripe(env, "POST", "checkout/sessions", {
     mode: "payment",
@@ -86,7 +88,7 @@ async function createCheckout(req, env) {
     shipping_address_collection: { allowed_countries: ["CA"] },
     // Placeholder until the address is entered: the highest rate for this weight,
     // so an order can never slip through with shipping undercharged.
-    shipping_options: [rate("Shipping — enter your address to update", maxShipping(grams, subtotal))],
+    shipping_options: [rate("Shipping — enter your address to update", maxShipping(grams, subtotal, hasCandle))],
     phone_number_collection: { enabled: true },
     return_url: `${SITE}/order-complete.html?session_id={CHECKOUT_SESSION_ID}`
   });
@@ -100,7 +102,7 @@ async function updateShipping(req, env) {
   if (session.status !== "open") return json(req, { type: "error", message: "This checkout has expired — please refresh" }, 400);
   const addr = shipping_details?.address || {};
   if (addr.country !== "CA") return json(req, { type: "error", message: "We currently ship within Canada only." });
-  const q = shippingQuote(String(addr.state || "").toUpperCase(), Number(session.metadata.grams), Number(session.metadata.subtotal));
+  const q = shippingQuote(String(addr.state || "").toUpperCase(), Number(session.metadata.grams), Number(session.metadata.subtotal), session.metadata.candle !== "0");
   if (q.error) return json(req, { type: "error", message: q.error });
   await stripe(env, "POST", "checkout/sessions/" + checkout_session_id, {
     shipping_options: [rate(q.label, q.amount, q.min, q.max)]

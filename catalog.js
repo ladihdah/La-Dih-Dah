@@ -62,13 +62,15 @@ export const PRODUCTS = [
 ];
 
 /* ---------- SHIPPING ----------
-   One shipping box per order (its weight is added once), priced by
-   destination region and total parcel weight. Prices are what the
-   CUSTOMER pays, set a little above Canada Post Regular Parcel
-   counter prices from Rockland (fuel surcharge included) so a swing
-   in fuel surcharge doesn't come out of your pocket. */
+   Simple flat rates (Dec 15 2026, Lenka's choice):
+   - Tealights / melts only:  $4.95 anywhere ($9.95 to the territories)
+   - Any order with a candle or Ritual Box: $11.95 anywhere ($24.95 to the territories)
+     (tealights and melts ride along free with a candle)
+   - Free shipping: $75+ in Ontario, $125+ elsewhere (product subtotal, before tax)
+   One parcel per order; the box weight is only used for the 15 lb limit. */
 export const SHIPPING = {
   boxGrams: 300,
+  maxGrams: 6810,                                                 // 15 lb per parcel
   freeOver: { ON: 75, ATL: 125, PRA: 125, BC: 125, NOR: 125 },  // product subtotal (before tax) for free shipping, by region
   blocked: { QC: "We're not shipping to Quebec just yet — bientôt! Please contact us at info@la-dih-dah.com." },
   regions: {
@@ -78,18 +80,18 @@ export const SHIPPING = {
     BC: ["BC"],
     NOR: ["YT", "NT", "NU"]
   },
-  // upTo grams : price per region (CAD)
-  table: [
-    { upTo: 500,  ON: 13.95, ATL: 17.95, PRA: 19.95, BC: 21.95, NOR: 29.95 },
-    { upTo: 1000, ON: 15.95, ATL: 21.95, PRA: 24.95, BC: 28.95, NOR: 39.95 },
-    { upTo: 2000, ON: 17.95, ATL: 24.95, PRA: 27.95, BC: 31.95, NOR: 49.95 },
-    { upTo: 3000, ON: 19.95, ATL: 27.95, PRA: 31.95, BC: 35.95, NOR: 59.95 },
-    { upTo: 5000, ON: 22.95, ATL: 32.95, PRA: 37.95, BC: 42.95, NOR: 74.95 },
-    { upTo: 6810, ON: 26.95, ATL: 38.95, PRA: 44.95, BC: 50.95, NOR: 89.95 }   // up to 15 lb (estimate)
-  ],
-  label: "Canada Post Regular Parcel · tracked",
-  days: { ON: [2, 4], ATL: [3, 6], PRA: [4, 7], BC: [5, 8], NOR: [7, 14] }
+  flat: {
+    small:  { std: 4.95,  NOR: 9.95 },
+    candle: { std: 11.95, NOR: 24.95 }
+  },
+  label: "Tracked shipping",
+  days: { ON: [2, 4], ATL: [3, 6], PRA: [4, 7], BC: [4, 8], NOR: [7, 14] }
 };
+
+/* true if the order has a candle or Ritual Box (anything outside the small-items section) */
+export function orderHasCandle(items) {
+  return items.some(it => { const p = PRODUCTS.find(x => x.id === it.id); return p && p.section !== "small"; });
+}
 
 /* Price of one line, validated. Returns null if the options aren't allowed. */
 export function linePrice(item) {
@@ -120,22 +122,22 @@ export function regionFor(province) {
 }
 
 /* Returns { amount, label, min, max } in dollars, or { error } */
-export function shippingQuote(province, totalGrams, subtotal) {
+export function shippingQuote(province, totalGrams, subtotal, hasCandle = true) {
   if (SHIPPING.blocked[province]) return { error: SHIPPING.blocked[province] };
   const region = regionFor(province);
   if (!region) return { error: "Please enter a Canadian shipping address." };
-  const grams = totalGrams + SHIPPING.boxGrams;
-  const row = SHIPPING.table.find(r => grams <= r.upTo);
-  if (!row) return { error: "This order is too heavy for one parcel — please email info@la-dih-dah.com and we'll arrange shipping." };
+  if (totalGrams + SHIPPING.boxGrams > SHIPPING.maxGrams) return { error: "This order is too heavy for one parcel — please email info@la-dih-dah.com and we'll arrange shipping." };
   const [min, max] = SHIPPING.days[region];
   const free = SHIPPING.freeOver && SHIPPING.freeOver[region];
   if (free && subtotal >= free) return { amount: 0, label: "Free shipping · " + SHIPPING.label, min, max };
-  return { amount: row[region], label: SHIPPING.label, min, max };
+  const r = SHIPPING.flat[hasCandle ? "candle" : "small"];
+  return { amount: region === "NOR" ? r.NOR : r.std, label: SHIPPING.label, min, max };
 }
 
-export function maxShipping(totalGrams, subtotal = 0) {
-  const grams = totalGrams + SHIPPING.boxGrams;
-  const row = SHIPPING.table.find(r => grams <= r.upTo) || SHIPPING.table[SHIPPING.table.length - 1];
-  const free = r => SHIPPING.freeOver && SHIPPING.freeOver[r] && subtotal >= SHIPPING.freeOver[r];
-  return Math.max(...Object.keys(SHIPPING.regions).map(r => free(r) ? 0 : row[r]));
+export function maxShipping(totalGrams, subtotal = 0, hasCandle = true) {
+  // placeholder before the address is entered: the most a non-territory customer would pay
+  return Math.max(...Object.keys(SHIPPING.regions).filter(r => r !== "NOR").map(r => {
+    const q = shippingQuote(SHIPPING.regions[r][0], Math.min(totalGrams, SHIPPING.maxGrams - SHIPPING.boxGrams), subtotal, hasCandle);
+    return q.amount || 0;
+  }));
 }
