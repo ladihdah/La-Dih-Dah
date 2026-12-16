@@ -61,6 +61,58 @@ export const PRODUCTS = [
     desc: "Eight-cube clamshell for the melt devotees.", vessels: null, wax: false, multi: null }
 ];
 
+/* ---------- FRENCH (Canadian French) ----------
+   Same keys as above. English stays the source of truth for prices and options;
+   these are only the words shown on /fr/ pages and on French checkouts. */
+export const FR = {
+  scents: {
+    winterscape: { name: "Paysage d'hiver", note: "Le monde fait silence. Frais, hivernal et vivifiant — le calme qui suit la première neige." },
+    amber:       { name: "Ambre sensuel", note: "Restez un moment. Riche, chaud et enveloppant. Notre parfum le plus chaleureux." },
+    driftwood:   { name: "Ambre et bois flotté", note: "Journées douces au bord de l'eau. Une chaleur légère, à peine perceptible. Pensé pour les petites pièces et les personnes sensibles aux parfums — il crée une ambiance plutôt que de remplir la pièce. Vous aimez un parfum intense? Choisissez Ambre sensuel." },
+    pumpkin:     { name: "Citrouille caramel", note: "Temps de chandail. Édition saisonnière limitée — citrouille crémeuse, épices chaudes et sucre caramélisé. Offert jusqu'à épuisement de ce lot." }
+  },
+  vessels: { clear: "Transparent", black: "Noir", frosted: "Givré" },
+  wax: { white: "Blanc", purple: "Violet", green: "Vert", red: "Rouge", orange: "Orange", pink: "Rose", multi: "Multicolore" },
+  boxes: { blue: "Bleu", white: "Blanc", rosegold: "Or rose" },
+  products: {
+    signature:  { name: "Bougie Signature", desc: "Notre contenant phare. Mèche de bois crépitante, mélange de cire de coco coulé à la main.", shown: "Paysage d'hiver" },
+    apothecary: { name: "Bougie Apothicaire", desc: "Un généreux pot d'apothicaire avec mèche de bois crépitante.", shown: "Ambre sensuel" },
+    lux9:       { name: "Bougie LUX", desc: "Notre luxe de tous les jours — contenant élégant, mèche de bois crépitante.", shown: "Ambre et bois flotté" },
+    madison8:   { name: "Bougie Madison", desc: "Un pot classique avec mèche de bois crépitante. Parfait pour offrir.", shown: "Paysage d'hiver" },
+    mini4:      { name: "Mini bougie", desc: "Petite mais puissante — un petit rituel, mèche de bois crépitante incluse.", shown: "Citrouille caramel" },
+    ritual9:    { name: "Le coffret rituel de luxe", shownLabel: "Coffret blanc illustré · le vôtre est bleu",
+      desc: "Bougie à mèche de bois de 9 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · coffret de présentation bleu. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
+    ritual15:   { name: "Le grand coffret rituel de luxe", shownLabel: "Illustré dans le coffret-cadeau blanc",
+      desc: "Bougie à mèche de bois de 15 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · coffret de présentation blanc ou or rose. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
+    tea3:    { name: "Lampions", size: "Paquet de 3", desc: "Trois lampions coulés à la main dans une boîte-cadeau transparente." },
+    tea6:    { name: "Lampions", size: "Paquet de 6", desc: "Six lampions coulés à la main dans une boîte kraft à fenêtre." },
+    melt6:   { name: "Fondants parfumés", size: "6 cubes", desc: "Coquille de six cubes. Déposez-en un dans votre brûleur — aucune flamme nécessaire." },
+    meltpie: { name: "Fondants parfumés", size: "Rond · 6 pointes", desc: "Notre coquille ronde en « tarte » — six pointes détachables." },
+    melt8:   { name: "Fondants parfumés", size: "8 cubes", desc: "Coquille de huit cubes pour les adeptes des fondants." }
+  }
+};
+
+/* Words for one language. lang = "en" (default) or "fr". */
+export function words(lang) {
+  const fr = lang === "fr";
+  const P = id => PRODUCTS.find(x => x.id === id);
+  return {
+    fr,
+    scent: k => fr ? FR.scents[k]?.name : SCENTS[k]?.name,
+    note:  k => fr ? FR.scents[k]?.note : SCENTS[k]?.note,
+    vessel: k => fr ? FR.vessels[k] : VESSELS[k],
+    wax:   k => fr ? FR.wax[k] : WAX[k]?.name,
+    box:   k => fr ? FR.boxes[k] : BOXES[k],
+    name:  id => (fr && FR.products[id]?.name) || P(id)?.name,
+    size:  id => (fr && FR.products[id]?.size) || P(id)?.size,
+    desc:  id => (fr && FR.products[id]?.desc) || P(id)?.desc,
+    shown: id => { const p = P(id), f = fr && FR.products[id];
+      if (f && f.shownLabel) return f.shownLabel;
+      if (!fr) return p.shownLabel || (p.shown ? "Shown in " + p.shown : "");
+      return f && f.shown ? "Illustrée en " + f.shown : ""; }
+  };
+}
+
 /* ---------- SHIPPING ----------
    Simple flat rates (Dec 15 2026, Lenka's choice):
    - Tealights / melts only:  $4.95 anywhere ($9.95 to the territories)
@@ -72,7 +124,8 @@ export const SHIPPING = {
   boxGrams: 300,
   maxGrams: 6810,                                                 // 15 lb per parcel
   freeOver: { ON: 75, ATL: 125, PRA: 125, BC: 125, NOR: 125 },  // product subtotal (before tax) for free shipping, by region
-  blocked: { QC: "We're not shipping to Quebec just yet — bientôt! Please contact us at info@la-dih-dah.com." },
+  blocked: { QC: { en: "We're not shipping to Quebec just yet — bientôt! Please contact us at info@la-dih-dah.com.",
+                   fr: "Nous n'expédions pas encore au Québec — bientôt! Écrivez-nous à info@la-dih-dah.com." } },
   regions: {
     ON: ["ON"],
     ATL: ["NB", "NS", "PE", "NL"],
@@ -85,6 +138,7 @@ export const SHIPPING = {
     candle: { std: 11.95, NOR: 24.95 }
   },
   label: "Tracked shipping",
+  label_fr: "Livraison avec suivi",
   days: { ON: [2, 4], ATL: [3, 6], PRA: [4, 7], BC: [4, 8], NOR: [7, 14] }
 };
 
@@ -108,8 +162,12 @@ export function linePrice(item) {
   return { product: p, unit, qty };
 }
 
-export function describe(item) {
-  const p = PRODUCTS.find(x => x.id === item.id);
+export function describe(item, lang = "en") {
+  const w = words(lang);
+  if (w.fr) return [w.scent(item.scent),
+          item.vessel && `Contenant ${w.vessel(item.vessel).toLowerCase()}`,
+          item.wax && `Cire ${w.wax(item.wax).toLowerCase()}`,
+          item.box && `Coffret ${w.box(item.box).toLowerCase()}`].filter(Boolean).join(" · ");
   return [SCENTS[item.scent]?.name,
           item.vessel && `${VESSELS[item.vessel]} vessel`,
           item.wax && `${WAX[item.wax].name} wax`,
@@ -122,16 +180,20 @@ export function regionFor(province) {
 }
 
 /* Returns { amount, label, min, max } in dollars, or { error } */
-export function shippingQuote(province, totalGrams, subtotal, hasCandle = true) {
-  if (SHIPPING.blocked[province]) return { error: SHIPPING.blocked[province] };
+export function shippingQuote(province, totalGrams, subtotal, hasCandle = true, lang = "en") {
+  const fr = lang === "fr";
+  if (SHIPPING.blocked[province]) return { error: SHIPPING.blocked[province][fr ? "fr" : "en"] };
   const region = regionFor(province);
-  if (!region) return { error: "Please enter a Canadian shipping address." };
-  if (totalGrams + SHIPPING.boxGrams > SHIPPING.maxGrams) return { error: "This order is too heavy for one parcel — please email info@la-dih-dah.com and we'll arrange shipping." };
+  if (!region) return { error: fr ? "Veuillez entrer une adresse de livraison au Canada." : "Please enter a Canadian shipping address." };
+  if (totalGrams + SHIPPING.boxGrams > SHIPPING.maxGrams) return { error: fr
+    ? "Cette commande est trop lourde pour un seul colis — écrivez-nous à info@la-dih-dah.com et nous organiserons la livraison."
+    : "This order is too heavy for one parcel — please email info@la-dih-dah.com and we'll arrange shipping." };
   const [min, max] = SHIPPING.days[region];
+  const label = fr ? SHIPPING.label_fr : SHIPPING.label;
   const free = SHIPPING.freeOver && SHIPPING.freeOver[region];
-  if (free && subtotal >= free) return { amount: 0, label: "Free shipping · " + SHIPPING.label, min, max };
+  if (free && subtotal >= free) return { amount: 0, label: (fr ? "Livraison gratuite · " : "Free shipping · ") + label, min, max };
   const r = SHIPPING.flat[hasCandle ? "candle" : "small"];
-  return { amount: region === "NOR" ? r.NOR : r.std, label: SHIPPING.label, min, max };
+  return { amount: region === "NOR" ? r.NOR : r.std, label, min, max };
 }
 
 export function maxShipping(totalGrams, subtotal = 0, hasCandle = true) {

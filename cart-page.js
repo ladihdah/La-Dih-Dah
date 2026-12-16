@@ -1,15 +1,49 @@
 /* Bag page + embedded Stripe checkout */
-import { PRODUCTS, linePrice, describe, shippingQuote, SHIPPING, orderHasCandle } from "./catalog.js";
+import { PRODUCTS, linePrice, describe, shippingQuote, SHIPPING, orderHasCandle, words } from "./catalog.js";
 import { CONFIG, getCart, setQty } from "./cart.js";
 
+const LANG = (document.documentElement.lang || "en").startsWith("fr") ? "fr" : "en";
+const FRN = LANG === "fr", W = words(LANG);
+const asset = path => new URL("./" + path, import.meta.url).href;
 const $ = s => document.querySelector(s);
-const money = n => "$" + n.toFixed(2);
+const money = n => FRN ? n.toFixed(2).replace(".", ",") + " $" : "$" + n.toFixed(2);
+const T = FRN ? {
+  empty: "Votre sac est vide.", shop: "Magasiner la collection", fewer: "Moins", more: "Plus", remove: "Retirer",
+  freeAll: "Livraison gratuite partout au Canada!", freeON: "Gratuite en Ontario · ailleurs, calculée au paiement",
+  flat: (a, n) => `${money(a)} partout au Canada (${money(n)} vers les territoires)`,
+  unlocked: "Vous avez droit à la livraison gratuite!",
+  unlockedON: f => `Livraison gratuite en Ontario! Ailleurs au Canada, gratuite à partir de ${money(f)}.`,
+  freeNote: (a, b) => `Livraison gratuite pour les commandes de ${money(a)} et plus en Ontario, ou de ${money(b)} et plus ailleurs au Canada.`,
+  subject: "Demande de commande", address: "Adresse de livraison :",
+  ackMail: "Je comprends que chaque pièce est coulée à la main et peut varier des photos.",
+  loading: "Chargement du paiement sécurisé…", unavailable: "Paiement non disponible", shipUnavail: "Livraison non disponible",
+  payFail: "Le paiement n'a pas fonctionné — vérifiez vos renseignements et réessayez.", checkout: "Passer à la caisse",
+  noOnline: m => "Le paiement en ligne n'est pas disponible pour le moment. " + m + ". Vous pouvez plutôt envoyer votre commande par courriel.",
+  tick: "Veuillez cocher la case pour confirmer que vous avez lu nos politiques.",
+  sendReq: "Envoyer la demande de commande",
+  soonPay: "Le paiement en ligne ouvre très bientôt. D'ici là, envoyez-nous votre sac et nous confirmerons la livraison et le paiement par courriel."
+} : {
+  empty: "Your bag is empty.", shop: "Shop the collection", fewer: "Fewer", more: "More", remove: "Remove",
+  freeAll: "Free shipping across Canada!", freeON: "Free in Ontario · elsewhere worked out at checkout",
+  flat: (a, n) => `${money(a)} flat anywhere in Canada (${money(n)} to the territories)`,
+  unlocked: "You've unlocked free shipping!",
+  unlockedON: f => `Free shipping in Ontario unlocked! Elsewhere in Canada, free over ${money(f)}.`,
+  freeNote: (a, b) => `Free shipping on orders over ${money(a)} in Ontario, or over ${money(b)} elsewhere in Canada.`,
+  subject: "Order request", address: "Shipping address:",
+  ackMail: "I understand each piece is hand-poured and may vary from the photos.",
+  loading: "Loading secure checkout…", unavailable: "Checkout unavailable", shipUnavail: "Shipping unavailable",
+  payFail: "Payment didn't go through — please check your details and try again.", checkout: "Checkout",
+  noOnline: m => "Online checkout isn't available right now. " + m + ". You can send your order by email instead.",
+  tick: "Please tick the box to confirm you've read our policies.",
+  sendReq: "Send order request",
+  soonPay: "Online payment is opening very soon. For now, send us your bag and we'll confirm shipping and payment by email."
+};
 
 function render() {
   const cart = getCart();
   const list = $("#bag-list");
   if (!cart.length) {
-    list.innerHTML = `<p class="intro center">Your bag is empty.</p><p class="center"><a class="btn btn-dark" href="shop.html">Shop the collection</a></p>`;
+    list.innerHTML = `<p class="intro center">${T.empty}</p><p class="center"><a class="btn btn-dark" href="shop.html">${T.shop}</a></p>`;
     $("#bag-summary").hidden = true; return;
   }
   let subtotal = 0, grams = 0;
@@ -17,12 +51,12 @@ function render() {
     const lp = linePrice(item); if (!lp) return "";
     subtotal += lp.unit * lp.qty; grams += lp.product.grams * lp.qty;
     return `<div class="bag-row">
-      <img src="${lp.product.img || "logo-moon-mark.png"}" alt="" ${lp.product.img ? "" : 'style="object-fit:contain;padding:14px;background:var(--cream-deep)"'}>
+      <img src="${asset(lp.product.img || "logo-moon-mark.png")}" alt="" ${lp.product.img ? "" : 'style="object-fit:contain;padding:14px;background:var(--cream-deep)"'}>
       <div class="bag-info">
-        <div class="card-title" style="font-size:1.2rem;">${lp.product.name} <span class="card-tag" style="display:inline">${lp.product.size}</span></div>
-        <div class="card-desc" style="margin:2px 0 8px;">${describe(item)}</div>
-        <div class="qty"><button data-i="${i}" data-d="-1" aria-label="Fewer">−</button><span>${lp.qty}</span><button data-i="${i}" data-d="1" aria-label="More">+</button>
-          <button class="remove" data-i="${i}" data-d="-999">Remove</button></div>
+        <div class="card-title" style="font-size:1.2rem;">${W.name(lp.product.id)} <span class="card-tag" style="display:inline">${W.size(lp.product.id)}</span></div>
+        <div class="card-desc" style="margin:2px 0 8px;">${describe(item, LANG)}</div>
+        <div class="qty"><button data-i="${i}" data-d="-1" aria-label="${T.fewer}">−</button><span>${lp.qty}</span><button data-i="${i}" data-d="1" aria-label="${T.more}">+</button>
+          <button class="remove" data-i="${i}" data-d="-999">${T.remove}</button></div>
       </div>
       <div class="price">${money(lp.unit * lp.qty)}</div>
     </div>`;
@@ -33,38 +67,38 @@ function render() {
   $("#bag-summary").hidden = false;
   $("#subtotal").textContent = money(subtotal);
   const hasCandle = orderHasCandle(getCart());
-  const on = shippingQuote("ON", grams, subtotal, hasCandle);
+  const on = shippingQuote("ON", grams, subtotal, hasCandle, LANG);
   const fON = SHIPPING.freeOver.ON, fElse = SHIPPING.freeOver.BC;
   $("#ship-est").textContent = on.error ? on.error
-    : subtotal >= fElse ? "Free shipping across Canada!"
-    : subtotal >= fON ? "Free in Ontario · elsewhere worked out at checkout"
-    : `${money(on.amount)} flat anywhere in Canada (${money(SHIPPING.flat[hasCandle ? "candle" : "small"].NOR)} to the territories)`;
-  $("#free-note").textContent = subtotal >= fElse ? "You've unlocked free shipping!"
-    : subtotal >= fON ? `Free shipping in Ontario unlocked! Elsewhere in Canada, free over ${money(fElse)}.`
-    : `Free shipping on orders over ${money(fON)} in Ontario, or over ${money(fElse)} elsewhere in Canada.`;
+    : subtotal >= fElse ? T.freeAll
+    : subtotal >= fON ? T.freeON
+    : T.flat(on.amount, SHIPPING.flat[hasCandle ? "candle" : "small"].NOR);
+  $("#free-note").textContent = subtotal >= fElse ? T.unlocked
+    : subtotal >= fON ? T.unlockedON(fElse)
+    : T.freeNote(fON, fElse);
 }
 
 function mailtoOrder() {
   const lines = getCart().map(item => {
     const lp = linePrice(item); if (!lp) return null;
-    return `${lp.qty} × ${lp.product.name} (${lp.product.size}) — ${describe(item)} — ${money(lp.unit * lp.qty)}`;
+    return `${lp.qty} × ${W.name(lp.product.id)} (${W.size(lp.product.id)}) — ${describe(item, LANG)} — ${money(lp.unit * lp.qty)}`;
   }).filter(Boolean);
-  lines.push("", "Shipping address:", "", "I understand each piece is hand-poured and may vary from the photos.");
-  location.href = `mailto:${CONFIG.ORDER_EMAIL}?subject=${encodeURIComponent("Order request")}&body=${encodeURIComponent(lines.join("\n"))}`;
+  lines.push("", T.address, "", T.ackMail);
+  location.href = `mailto:${CONFIG.ORDER_EMAIL}?subject=${encodeURIComponent(T.subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 async function startCheckout() {
   if (!CONFIG.WORKER_URL || !CONFIG.STRIPE_PUBLISHABLE_KEY || !window.Stripe) return mailtoOrder();
-  const btn = $("#checkout-btn"); btn.disabled = true; btn.textContent = "Loading secure checkout…";
+  const btn = $("#checkout-btn"); btn.disabled = true; btn.textContent = T.loading;
   try {
     const res = await fetch(CONFIG.WORKER_URL + "/create-checkout", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items: getCart() })
+      body: JSON.stringify({ items: getCart(), lang: LANG })
     });
     const data = await res.json();
-    if (!res.ok || !data.clientSecret) throw new Error(data.error || "Checkout unavailable");
+    if (!res.ok || !data.clientSecret) throw new Error(data.error || T.unavailable);
 
-    const stripe = Stripe(CONFIG.STRIPE_PUBLISHABLE_KEY);
+    const stripe = Stripe(CONFIG.STRIPE_PUBLISHABLE_KEY, FRN ? { locale: "fr-CA" } : {});
     const checkout = await stripe.initCheckoutFormSdk({
       clientSecret: data.clientSecret,
       appearance: { theme: "flat", variables: { colorPrimary: "#1E1C19", colorBackground: "#F6F1E7", fontFamily: "Jost, sans-serif", borderRadius: "0px" } }
@@ -76,7 +110,7 @@ async function startCheckout() {
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     const loaded = await checkout.loadActions();
-    if (loaded.type !== "success") throw new Error("Checkout unavailable");
+    if (loaded.type !== "success") throw new Error(T.unavailable);
     const actions = loaded.actions;
     let addressDone = false;
     form.on("change", async ({ value, status }) => {
@@ -90,7 +124,7 @@ async function startCheckout() {
               body: JSON.stringify({ checkout_session_id: actions.getSession().id, shipping_details: value.shippingAddress })
             });
             const out = await r.json();
-            if (!r.ok || out.type === "error") throw new Error(out.message || "Shipping unavailable");
+            if (!r.ok || out.type === "error") throw new Error(out.message || T.shipUnavail);
             return out;
           });
         } catch (e) { addressDone = false; $("#ship-msg").textContent = e.message; }
@@ -98,11 +132,11 @@ async function startCheckout() {
     });
     form.on("confirm", async event => {
       try { await actions.confirm({ formConfirmEvent: event }); }
-      catch (e) { $("#ship-msg").textContent = "Payment didn't go through — please check your details and try again."; }
+      catch (e) { $("#ship-msg").textContent = T.payFail; }
     });
   } catch (e) {
-    btn.disabled = false; btn.textContent = "Checkout";
-    $("#checkout-error").textContent = "Online checkout isn't available right now. " + e.message + ". You can send your order by email instead.";
+    btn.disabled = false; btn.textContent = T.checkout;
+    $("#checkout-error").textContent = T.noOnline(e.message);
     $("#email-order").hidden = false;
   }
 }
@@ -114,12 +148,12 @@ const syncAgree = () => { $("#checkout-btn").disabled = !agreeBox.checked; };
 agreeBox.addEventListener("change", () => { syncAgree(); if (agreeBox.checked) $("#checkout-error").textContent = ""; });
 syncAgree();
 $("#checkout-btn").onclick = () => {
-  if (!agreeBox.checked) { $("#checkout-error").textContent = "Please tick the box to confirm you've read our policies."; return; }
+  if (!agreeBox.checked) { $("#checkout-error").textContent = T.tick; return; }
   return startCheckout();
 };
-$("#email-order").onclick = () => agreeBox.checked ? mailtoOrder() : ($("#checkout-error").textContent = "Please tick the box to confirm you've read our policies.");
+$("#email-order").onclick = () => agreeBox.checked ? mailtoOrder() : ($("#checkout-error").textContent = T.tick);
 $("#back-to-bag").onclick = () => location.reload();
 if (!CONFIG.WORKER_URL) {
-  $("#checkout-btn").textContent = "Send order request";
-  $("#checkout-note").textContent = "Online payment is opening very soon. For now, send us your bag and we'll confirm shipping and payment by email.";
+  $("#checkout-btn").textContent = T.sendReq;
+  $("#checkout-note").textContent = T.soonPay;
 }

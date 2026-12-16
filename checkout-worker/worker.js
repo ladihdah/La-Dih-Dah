@@ -5,7 +5,7 @@
    - prices shipping from the customer's address + parcel weight
    Secret needed in Cloudflare:  STRIPE_SECRET_KEY  (restricted key)
    ========================================================= */
-import { linePrice, describe, shippingQuote, maxShipping, orderHasCandle } from "../catalog.js";
+import { linePrice, describe, shippingQuote, maxShipping, orderHasCandle, words } from "../catalog.js";
 
 const SITE = "https://la-dih-dah.com";
 const ALLOWED_ORIGINS = ["https://la-dih-dah.com", "https://www.la-dih-dah.com", "https://ladihdah.github.io"];
@@ -55,23 +55,27 @@ function rate(name, amount, min, max) {
 }
 
 async function createCheckout(req, env) {
-  const { items } = await req.json();
-  if (!Array.isArray(items) || !items.length || items.length > 30) return json(req, { error: "Your bag is empty" }, 400);
+  const body = await req.json();
+  const items = body.items;
+  const lang = body.lang === "fr" ? "fr" : "en";
+  const fr = lang === "fr", w = words(lang);
+  if (!Array.isArray(items) || !items.length || items.length > 30) return json(req, { error: fr ? "Votre sac est vide" : "Your bag is empty" }, 400);
   let subtotal = 0, grams = 0;
   const line_items = [], metadata = {};
   for (const [i, item] of items.entries()) {
     const lp = linePrice(item);
-    if (!lp) return json(req, { error: "An item in your bag is no longer available — please re-add it" }, 400);
+    if (!lp) return json(req, { error: fr ? "Un article de votre sac n'est plus offert — veuillez l'ajouter de nouveau" : "An item in your bag is no longer available — please re-add it" }, 400);
     subtotal += lp.unit * lp.qty; grams += lp.product.grams * lp.qty;
-    const details = describe(item);
+    const details = describe(item);   // order notes for Lenka stay in English
     line_items.push({
       quantity: lp.qty,
       price_data: { currency: "cad", unit_amount: cents(lp.unit), tax_behavior: "exclusive",
-        product_data: { name: `${lp.product.name} (${lp.product.size})`, description: details } }
+        product_data: { name: `${w.name(lp.product.id)} (${w.size(lp.product.id)})`, description: describe(item, lang) } }
     });
     if (i < 40) metadata["item_" + (i + 1)] = `${lp.qty} x ${lp.product.name} ${lp.product.size} | ${details}`.slice(0, 500);
   }
-  if (grams > 6500) return json(req, { error: "This order is too heavy for one parcel — please email info@la-dih-dah.com" }, 400);
+  if (grams > 6500) return json(req, { error: fr ? "Cette commande est trop lourde pour un seul colis — écrivez-nous à info@la-dih-dah.com" : "This order is too heavy for one parcel — please email info@la-dih-dah.com" }, 400);
+  metadata.lang = lang;
   metadata.grams = String(grams);
   metadata.subtotal = subtotal.toFixed(2);
   const hasCandle = orderHasCandle(items);
@@ -88,9 +92,10 @@ async function createCheckout(req, env) {
     shipping_address_collection: { allowed_countries: ["CA"] },
     // Placeholder until the address is entered: the highest rate for this weight,
     // so an order can never slip through with shipping undercharged.
-    shipping_options: [rate("Shipping — enter your address to update", maxShipping(grams, subtotal, hasCandle))],
+    shipping_options: [rate(fr ? "Livraison — entrez votre adresse pour la mettre à jour" : "Shipping — enter your address to update", maxShipping(grams, subtotal, hasCandle))],
+    ...(fr ? { locale: "fr-CA" } : {}),
     phone_number_collection: { enabled: true },
-    return_url: `${SITE}/order-complete.html?session_id={CHECKOUT_SESSION_ID}`
+    return_url: `${SITE}/${fr ? "fr/" : ""}order-complete.html?session_id={CHECKOUT_SESSION_ID}`
   });
   return json(req, { clientSecret: session.client_secret });
 }
@@ -99,10 +104,11 @@ async function updateShipping(req, env) {
   const { checkout_session_id, shipping_details } = await req.json();
   if (!/^cs_[A-Za-z0-9_]+$/.test(checkout_session_id || "")) return json(req, { type: "error", message: "Invalid checkout" }, 400);
   const session = await stripe(env, "GET", "checkout/sessions/" + checkout_session_id);
-  if (session.status !== "open") return json(req, { type: "error", message: "This checkout has expired — please refresh" }, 400);
+  if (session.status !== "open") return json(req, { type: "error", message: session.metadata?.lang === "fr" ? "Ce paiement a expiré — veuillez actualiser la page" : "This checkout has expired — please refresh" }, 400);
+  const lang = session.metadata.lang === "fr" ? "fr" : "en";
   const addr = shipping_details?.address || {};
-  if (addr.country !== "CA") return json(req, { type: "error", message: "We currently ship within Canada only." });
-  const q = shippingQuote(String(addr.state || "").toUpperCase(), Number(session.metadata.grams), Number(session.metadata.subtotal), session.metadata.candle !== "0");
+  if (addr.country !== "CA") return json(req, { type: "error", message: lang === "fr" ? "Nous livrons au Canada seulement pour le moment." : "We currently ship within Canada only." });
+  const q = shippingQuote(String(addr.state || "").toUpperCase(), Number(session.metadata.grams), Number(session.metadata.subtotal), session.metadata.candle !== "0", lang);
   if (q.error) return json(req, { type: "error", message: q.error });
   await stripe(env, "POST", "checkout/sessions/" + checkout_session_id, {
     shipping_options: [rate(q.label, q.amount, q.min, q.max)]

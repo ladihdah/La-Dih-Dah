@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merci | La-Dih-Dah</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="en" href="https://la-dih-dah.com/order-complete.html">
+<link rel="alternate" hreflang="fr" href="https://la-dih-dah.com/fr/order-complete.html">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img src="../logo-moon-mark.png" alt="">
+      <span class="brand-name">La-Dih-Dah</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="shop.html">Boutique</a></li>
+        <li><a href="scents.html">Parfums</a></li>
+        <li><a href="story.html">Notre histoire</a></li>
+        <li><a href="yoga.html">Yoga</a></li>
+        <li><a href="care-contact.html">Entretien et contact</a></li>
+        <li><a href="policies.html">Politiques</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="eyebrow">DE MA TABLE À LA VÔTRE</div>
+    <h1 class="title" style="font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.2rem);" id="done-title">Merci</h1>
+    <p class="intro" id="done-msg" style="max-width:520px;margin:0 auto;">Vérification de votre commande…</p>
+    <div class="fine" style="max-width:520px;margin:22px auto 0;opacity:0.85;line-height:1.6;">
+      Votre reçu envoyé par courriel par Stripe, avec nos <a href="policies.html">conditions de livraison, de vente et politiques</a>, constitue votre copie de notre entente. Veuillez le conserver.<br>
+      Vendu par <strong>La-Dih-Dah</strong> · Rockland (Ontario), Canada · <a href="mailto:info@la-dih-dah.com">info@la-dih-dah.com</a>
+    </div>
+    <p style="margin-top:28px;"><a class="btn btn-dark" href="shop.html">Retour à la boutique</a></p>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="../logo-moon-light.png" alt="La-Dih-Dah" style="height:90px;margin-bottom:16px;">
+        <p style="opacity:0.75;max-width:320px;font-size:0.9rem;">Bougies artisanales coulées à la main en Ontario. Faites avec intention, de ma table à la vôtre.</p>
+      </div>
+      <div>
+        <h4>Boutique</h4>
+        <ul>
+          <li><a href="shop.html">Bougies</a></li>
+          <li><a href="shop.html#market">Lampions et fondants</a></li>
+          <li><a href="shop.html#ritual">Coffrets rituels</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>La-Dih-Dah</h4>
+        <ul>
+          <li><a href="story.html">Notre histoire</a></li>
+          <li><a href="scents.html">Parfums</a></li>
+          <li><a href="care-contact.html">Entretien des bougies</a></li>
+          <li><a href="care-contact.html">Nous joindre</a></li>
+          <li><a href="policies.html">Livraison et politiques</a></li>
+          <li><a href="privacy.html">Politique de confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 La-Dih-Dah Créations artisanales</span>
+      <span>Coulé à la main en Ontario, Canada</span>
+    </div>
+  </div>
+</footer>
+
+<audio id="bgMusic" src="../theme-music.mp3" loop></audio>
+<button class="music-toggle" id="musicToggle" aria-label="Activer ou couper la musique de fond">♪</button>
+<script>
+  const audio = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicToggle");
+  btn.addEventListener("click", () => {
+    if (audio.paused) { audio.play(); btn.classList.add("playing"); }
+    else { audio.pause(); btn.classList.remove("playing"); }
+  });
+</script>
+<script src="../site.js"></script>
+<script type="module">
+import { CONFIG, clearCart } from "../cart.js";
+const id = new URLSearchParams(location.search).get("session_id");
+const msg = document.getElementById("done-msg");
+const esc = s => String(s).replace(/[<>&"]/g, "");
+(async () => {
+  try {
+    const r = await fetch(`${CONFIG.WORKER_URL}/status?session_id=${encodeURIComponent(id)}`);
+    const s = await r.json();
+    if (s.status === "complete") {
+      clearCart();
+      msg.innerHTML = `Votre commande est reçue${s.email ? ` et un reçu est en route vers <strong>${esc(s.email)}</strong>` : ""}. Chaque pièce est coulée à la main avec soin — les couleurs coulées sur commande peuvent prendre jusqu'à 7 jours avant l'expédition. De ma table à la vôtre, merci.<br><br><em style="font-family:var(--serif);color:var(--gold);font-size:1.3rem;">— Lenka</em>`;
+    } else {
+      document.getElementById("done-title").textContent = "Presque terminé";
+      msg.innerHTML = `Votre paiement n'a pas été complété. <a href="cart.html" style="text-decoration:underline">Retournez à votre sac</a> pour réessayer.`;
+    }
+  } catch { msg.textContent = "Merci! Pour toute question sur votre commande, écrivez à info@la-dih-dah.com."; }
+})();
+</script>
+</body>
+</html>
