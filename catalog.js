@@ -31,7 +31,7 @@ export const LEAD_DAYS = 7;
 /* price in dollars. grams = item weight incl. its own wrapping. Set Dec 14 2026 from Lenka's rounded-up packed weights (packed lb minus the 300 g box).
    multi = surcharge for multi-colour (null = not offered). */
 export const PRODUCTS = [
-  { id: "signature",  section: "candles", name: "Signature Candle",  size: "15 oz", price: 49.95, grams: 1550,  img: null, shown: "Winterscape",  // no 15 oz photo yet (old photo was a 9 oz)
+  { id: "signature",  section: "candles", name: "Signature Candle",  size: "15 oz", price: 49.95, grams: 1550,  img: "media/shop-signature.jpg", shownLabel: "Shown in Charred Patchouli · new scent coming soon",
     desc: "Our statement vessel. Crackling wood wick, hand-poured coconut wax blend.", vessels: ["black", "frosted"], wax: true, multi: 5 },
   { id: "apothecary", section: "candles", name: "Apothecary Candle", size: "13 oz", price: 44.95, grams: 1100,  img: "media/shop-apothecary.jpg", shown: "Sensual Amber",
     desc: "A generous apothecary jar with a crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
@@ -75,7 +75,7 @@ export const FR = {
   wax: { white: "Blanc", purple: "Violet", green: "Vert", red: "Rouge", orange: "Orange", pink: "Rose", multi: "Multicolore" },
   boxes: { blue: "Bleu", white: "Blanc", rosegold: "Or rose" },
   products: {
-    signature:  { name: "Bougie Signature", desc: "Notre contenant phare. Mèche de bois crépitante, mélange de cire de coco coulé à la main.", shown: "Paysage d'hiver" },
+    signature:  { name: "Bougie Signature", desc: "Notre contenant phare. Mèche de bois crépitante, mélange de cire de coco coulé à la main.", shownLabel: "Illustrée en Patchouli fumé · nouveau parfum bientôt offert" },
     apothecary: { name: "Bougie Apothicaire", desc: "Un généreux pot d'apothicaire avec mèche de bois crépitante.", shown: "Ambre sensuel" },
     lux9:       { name: "Bougie LUX", desc: "Notre luxe de tous les jours — contenant élégant, mèche de bois crépitante.", shown: "Ambre et bois flotté" },
     madison8:   { name: "Bougie Madison", desc: "Un pot classique avec mèche de bois crépitante. Parfait pour offrir.", shown: "Paysage d'hiver" },
