@@ -123,11 +123,12 @@ export function words(lang) {
 export const SHIPPING = {
   boxGrams: 300,
   maxGrams: 6810,                                                 // 15 lb per parcel
-  freeOver: { ON: 75, ATL: 125, PRA: 125, BC: 125, NOR: 125 },  // product subtotal (before tax) for free shipping, by region
-  blocked: { QC: { en: "We're not shipping to Quebec just yet — bientôt! Please contact us at info@la-dih-dah.com.",
-                   fr: "Nous n'expédions pas encore au Québec — bientôt! Écrivez-nous à info@la-dih-dah.com." } },
+  freeOver: { ON: 75, QC: 125, ATL: 125, PRA: 125, BC: 125, NOR: 125 },  // product subtotal (before tax) for free shipping, by region
+  // A province can be paused here, e.g. QC: { en: "...", fr: "..." }. Quebec opened Dec 16 2026.
+  blocked: {},
   regions: {
     ON: ["ON"],
+    QC: ["QC"],
     ATL: ["NB", "NS", "PE", "NL"],
     PRA: ["MB", "SK", "AB"],
     BC: ["BC"],
@@ -139,7 +140,7 @@ export const SHIPPING = {
   },
   label: "Tracked shipping",
   label_fr: "Livraison avec suivi",
-  days: { ON: [2, 4], ATL: [3, 6], PRA: [4, 7], BC: [4, 8], NOR: [7, 14] }
+  days: { ON: [2, 4], QC: [2, 5], ATL: [3, 6], PRA: [4, 7], BC: [4, 8], NOR: [7, 14] }
 };
 
 /* true if the order has a candle or Ritual Box (anything outside the small-items section) */
