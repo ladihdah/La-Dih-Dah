@@ -1,7 +1,7 @@
 /* Shared: bag link with item count + English/French switch */
 // French pages live in /fr/. Set to true once Lenka has reviewed them: the FR button on
 // English pages then links to the French page instead of showing "coming soon".
-const FR_LIVE = false;
+const FR_LIVE = true;
 const IS_FR = (document.documentElement.lang || "").startsWith("fr");
 const TX = IS_FR
   ? { bag: "Sac", menu: "☰ Menu", close: "✕ Fermer", email: "Veuillez entrer une adresse courriel valide.",
