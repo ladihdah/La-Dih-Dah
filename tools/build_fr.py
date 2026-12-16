@@ -57,6 +57,11 @@ STRENGTH_KEY = ('<p class="strength-key">Scent strength: <span>●●● Strong<
 # ---- page by page ----------------------------------------------------------
 PAGE = {
 "index.html": [
+    ('<div class="eyebrow">NEW SCENT · COMING SOON</div>', '<div class="eyebrow">NOUVEAU PARFUM · BIENTÔT</div>'),
+    ('For when the day has had enough of you, and you’ve had enough of it. Earthy patchouli with a softly smoky edge, like the last ember glowing after a fire.',
+     "Pour les jours qui en ont assez de vous, et vous d'eux. Le patchouli terreux avec une touche délicatement fumée, comme la dernière braise qui rougeoie après le feu."),
+    ('class="btn btn-dark">Discover Charred Patchouli</a>', 'class="btn btn-dark">Découvrir Patchouli fumé</a>'),
+    ('alt="Charred Patchouli Signature candle in a frosted vessel"', 'alt="Bougie Signature Patchouli fumé dans un contenant givré"'),
     ('<title>La-Dih-Dah | Handcrafted Candles, Hand-Poured in Ontario</title>', '<title>La-Dih-Dah | Bougies artisanales coulées à la main en Ontario</title>'),
     ('aria-label="La-Dih-Dah hand-poured candles"', 'aria-label="Bougies La-Dih-Dah coulées à la main"'),
     ('aria-label="The La-Dih-Dah collection: candles, tealights and wax melts, hand-poured in Rockland, Ontario"',
@@ -139,6 +144,12 @@ PAGE = {
     ('aria-label="Close">×</button>', 'aria-label="Fermer">×</button>'),
 ],
 "scents.html": [
+    ('<div class="eyebrow">NEW SCENT · COMING SOON · EARTHY · SMOKY</div>', '<div class="eyebrow">NOUVEAU PARFUM · BIENTÔT · TERREUX · FUMÉ</div>'),
+    ('>For when the day has had enough of you, and you’ve had enough of it.</p>', ">Pour les jours qui en ont assez de vous, et vous d'eux.</p>"),
+    ('Let the room go quiet. Charred Patchouli brings the earthiness of patchouli with a softly smoky edge, like the last ember glowing after a fire. Throw a blanket over your knees, open the book you’ve been meaning to finish, and let the evening belong to you.',
+     "Laissez la pièce faire silence. Patchouli fumé allie le caractère terreux du patchouli à une touche délicatement fumée, comme la dernière braise qui rougeoie après le feu. Posez une couverture sur vos genoux, ouvrez le livre que vous vouliez finir et laissez la soirée vous appartenir."),
+    ('Signature LUX candle · 380 g</p>', 'Bougie Signature LUX · 380 g</p>'),
+    ('alt="Charred Patchouli Signature candle in a frosted vessel"', 'alt="Bougie Signature Patchouli fumé dans un contenant givré"'),
     ('<title>Scents | La-Dih-Dah</title>', '<title>Parfums | La-Dih-Dah</title>'),
     ('<div class="eyebrow">THE SCENT EXPERIENCE</div>', "<div class=\"eyebrow\">L'EXPÉRIENCE OLFACTIVE</div>"),
     ('>Find Your Scent</h1>', '>Trouvez votre parfum</h1>'),
