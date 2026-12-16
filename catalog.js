@@ -124,8 +124,10 @@ export const SHIPPING = {
   boxGrams: 300,
   maxGrams: 6810,                                                 // 15 lb per parcel
   freeOver: { ON: 75, QC: 125, ATL: 125, PRA: 125, BC: 125, NOR: 125 },  // product subtotal (before tax) for free shipping, by region
-  // A province can be paused here, e.g. QC: { en: "...", fr: "..." }. Quebec opened Dec 16 2026.
-  blocked: {},
+  // Quebec is ready to go (rates, free-shipping threshold, delivery days below) but paused until
+  // Lenka's bilingual labels arrive. To open it: blocked: {}  (and update cart.html + policies.html wording).
+  blocked: { QC: { en: "We're not shipping to Quebec just yet — bientôt! Please contact us at info@la-dih-dah.com.",
+                   fr: "Nous n'expédions pas encore au Québec — bientôt! Écrivez-nous à info@la-dih-dah.com." } },
   regions: {
     ON: ["ON"],
     QC: ["QC"],
