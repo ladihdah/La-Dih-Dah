@@ -149,8 +149,10 @@ async function subscribe(req, env) {
         attributes: record.name ? { FIRSTNAME: record.name } : {} })
     });
     if (!r.ok && r.status !== 204) {
-      console.log("Brevo signup failed", r.status, await r.text().catch(() => ""));
-      if (!env.SUBSCRIBERS) return json(req, { ok: false, error: "Signup failed" }, 502);
+      const t = await r.text().catch(() => "");
+      console.log("Brevo signup failed", r.status, t);
+      let code = ""; try { code = JSON.parse(t).code || ""; } catch {}
+      if (!env.SUBSCRIBERS) return json(req, { ok: false, error: `Brevo ${r.status} ${code}`.trim() }, 502);
     }
   }
   if (env.SUBSCRIBERS) await env.SUBSCRIBERS.put("sub:" + email, JSON.stringify(record));
