@@ -83,10 +83,11 @@ document.addEventListener("DOMContentLoaded", () => {
             yoga: !!(f("yoga") && f("yoga").checked), lang: IS_FR ? "fr" : "en",
             consent_text: form.querySelector(".signup-consent").textContent.trim(), page: location.pathname }) });
         const d = await r.json().catch(() => ({}));
-        if (!r.ok || !d.ok) throw new Error(d.error || "failed");
+        if (!r.ok || !d.ok) throw new Error((d.error || "failed") + " · " + r.status);
         form.reset(); msg.textContent = TX.thanks;
-      } catch {
-        msg.innerHTML = TX.fail;
+      } catch (err) {
+        // the small code after the message helps diagnose problems (no personal info in it)
+        msg.innerHTML = TX.fail + ' <small style="opacity:.6">(' + String(err.message || err).replace(/[<>&]/g, "") + ')</small>';
       } finally { btn.disabled = false; }
     });
   });
