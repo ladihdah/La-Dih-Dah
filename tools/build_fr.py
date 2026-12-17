@@ -48,7 +48,7 @@ COMMON = [
     ('<li><a href="policies.html">Shipping &amp; Policies</a></li>', '<li><a href="policies.html">Livraison et politiques</a></li>'),
     ('<li><a href="privacy.html">Privacy Policy</a></li>', '<li><a href="privacy.html">Politique de confidentialité</a></li>'),
     ('<span>© 2026 La-Dih-Dah Handcrafted Goods</span>', '<span>© 2026 La-Dih-Dah Créations artisanales</span>'),
-    ('<span>Hand-poured in Ontario, Canada</span>', '<span>Coulé à la main en Ontario, Canada</span>'),
+    ('<span>Hand-poured in Ontario, Canada · PO Box 353, STN Main, Rockland ON  K4K 1K4</span>', '<span>Coulé à la main en Ontario, Canada · PO Box 353, STN Main, Rockland ON  K4K 1K4</span>'),
     ('aria-label="Toggle background music"', 'aria-label="Activer ou couper la musique de fond"'),
 ]
 
@@ -275,7 +275,7 @@ PAGE = {
     ('Checking your order…', 'Vérification de votre commande…'),
     ('Your emailed receipt from Stripe, together with our <a href="policies.html">Shipping, Terms &amp; Policies</a>, is your copy of our agreement. Please keep it.<br>',
      'Votre reçu envoyé par courriel par Stripe, avec nos <a href="policies.html">conditions de livraison, de vente et politiques</a>, constitue votre copie de notre entente. Veuillez le conserver.<br>'),
-    ('Sold by <strong>La-Dih-Dah</strong> · Rockland, Ontario, Canada ·', 'Vendu par <strong>La-Dih-Dah</strong> · Rockland (Ontario), Canada ·'),
+    ('Sold by <strong>La-Dih-Dah</strong> · PO Box 353, STN Main, Rockland ON  K4K 1K4 ·', 'Vendu par <strong>La-Dih-Dah</strong> · PO Box 353, STN Main, Rockland ON  K4K 1K4 ·'),
     ('href="shop.html">Back to the shop</a>', 'href="shop.html">Retour à la boutique</a>'),
     ('import { CONFIG, clearCart } from "./cart.js";', 'import { CONFIG, clearCart } from "../cart.js";'),
     ('msg.innerHTML = `Your order is in${s.email ? ` and a receipt is on its way to <strong>${esc(s.email)}</strong>` : ""}. Every piece is hand-poured with care — poured-to-order colours may take up to 7 days before they ship. From my table to yours, thank you.',
@@ -292,8 +292,8 @@ PAGE = {
     ('>Policies</h1>', '>Politiques</h1>'),
     ("<li><strong>Who you're buying from:</strong> La-Dih-Dah, a registered Ontario business owned and operated by its founder in Rockland, Ontario, Canada.</li>",
      "<li><strong>À qui vous achetez :</strong> La-Dih-Dah, une entreprise enregistrée en Ontario, détenue et exploitée par sa fondatrice à Rockland (Ontario), Canada.</li>"),
-    ('<li><strong>Contact:</strong> <a href="mailto:info@la-dih-dah.com">info@la-dih-dah.com</a> (email is the best way to reach us) · Rockland, Ontario. Our full mailing address is available on request.</li>',
-     '<li><strong>Nous joindre :</strong> <a href="mailto:info@la-dih-dah.com">info@la-dih-dah.com</a> (le courriel est la meilleure façon de nous joindre) · Rockland (Ontario). Notre adresse postale complète est disponible sur demande.</li>'),
+    ('<li><strong>Contact:</strong> <a href="mailto:info@la-dih-dah.com">info@la-dih-dah.com</a> (email is the best way to reach us) · Mailing address: La-Dih-Dah, PO Box 353, STN Main, Rockland ON  K4K 1K4.</li>',
+     '<li><strong>Nous joindre :</strong> <a href="mailto:info@la-dih-dah.com">info@la-dih-dah.com</a> (le courriel est la meilleure façon de nous joindre) · Adresse postale : La-Dih-Dah, PO Box 353, STN Main, Rockland ON  K4K 1K4.</li>'),
     ('<li><strong>Your rights:</strong> Nothing in these policies limits or takes away any right you have under the consumer protection laws of Ontario or of the province or territory where you live.</li>',
      "<li><strong>Vos droits :</strong> Rien dans ces politiques ne limite ni ne retire un droit que vous accordent les lois sur la protection du consommateur de l'Ontario ou de la province ou du territoire où vous habitez.</li>"),
     ('<div class="eyebrow">SECTION 1</div>', '<div class="eyebrow">SECTION 1</div>'),

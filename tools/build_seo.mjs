@@ -66,8 +66,8 @@ const org = lang => ({
     ? "Petite entreprise artisanale de bougies coulées à la main en Ontario : cire de coco, mèches de bois crépitantes, petits lots."
     : "Small artisan business hand-pouring coconut wax candles with crackling wood wicks in small batches in Ontario, Canada.",
   founder: { "@type": "Person", name: "Lenka" },
-  // City only: the street address is intentionally not published.
-  address: { "@type": "PostalAddress", addressLocality: "Rockland", addressRegion: "ON", addressCountry: "CA" },
+  // Business mailing address (PO box). The home street address is intentionally never published.
+  address: { "@type": "PostalAddress", postOfficeBoxNumber: "353", streetAddress: "PO Box 353, STN Main", addressLocality: "Rockland", addressRegion: "ON", postalCode: "K4K 1K4", addressCountry: "CA" },
   areaServed: { "@type": "Country", name: "Canada" },
   currenciesAccepted: "CAD",
   knowsLanguage: ["en", "fr"]
@@ -190,7 +190,7 @@ fs.writeFileSync(path.join(ROOT, "llms.txt"), `# La-Dih-Dah
 - Coconut wax blend; crackling wood wicks on all candles (tealights excepted).
 - Customers choose scent, vessel (clear, black, frosted) and wax colour, including layered multi-colour.
 - Colours not on hand are poured to order (allow up to 7 days before shipping).
-- Contact: info@la-dih-dah.com. Also sells at local markets.
+- Contact: info@la-dih-dah.com. Mailing address: PO Box 353, STN Main, Rockland ON K4K 1K4. Also sells at local markets.
 - La-Dih-Dah Yoga (hatha yoga, mindful movement) is coming soon to Rockland.
 
 ## Scents
