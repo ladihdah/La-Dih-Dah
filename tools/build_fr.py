@@ -31,6 +31,7 @@ COMMON = [
     ('placeholder="Your email"', 'placeholder="Votre courriel"'),
     ("Yes, I'd like emails from La-Dih-Dah about new scents, market dates and offers. I can unsubscribe at any time.",
      "Oui, j'aimerais recevoir des courriels de La-Dih-Dah au sujet des nouveaux parfums, des dates de marchés et des offres. Je peux me désabonner en tout temps."),
+    ('Also let me know when La-Dih-Dah Yoga opens in Rockland.', "Prévenez-moi aussi de l'ouverture de La-Dih-Dah Yoga à Rockland."),
     ('>Subscribe</button>', ">S'abonner</button>"),
     ('· <a href="privacy.html">Privacy Policy</a></p>', '· <a href="privacy.html">Politique de confidentialité</a></p>'),
     # footer

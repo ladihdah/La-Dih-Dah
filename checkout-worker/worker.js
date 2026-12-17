@@ -116,10 +116,15 @@ async function updateShipping(req, env) {
   return json(req, { type: "object", value: { succeeded: true } });
 }
 
-/* Newsletter signup. Stored in the Cloudflare KV namespace bound as SUBSCRIBERS.
+/* Newsletter signup.
+   Sends the contact to Brevo (the newsletter service) when BREVO_API_KEY is set as a secret in Cloudflare:
+     BREVO_LIST_ID      list everyone joins            (required, a number from Brevo → Contacts → Lists)
+     BREVO_LIST_FR      list for French-speaking signups (optional)
+     BREVO_LIST_YOGA    list for people who want yoga news (optional)
+   Also keeps a copy in the KV namespace SUBSCRIBERS if it is bound.
    Each record keeps proof of consent (CASL): date, exact wording shown, and the page. No IP address is kept. */
 async function subscribe(req, env) {
-  if (!env.SUBSCRIBERS) return json(req, { ok: false, error: "Signup isn't switched on yet" }, 503);
+  if (!env.BREVO_API_KEY && !env.SUBSCRIBERS) return json(req, { ok: false, error: "Signup isn't switched on yet" }, 503);
   const b = await req.json().catch(() => ({}));
   if (b.website) return json(req, { ok: true });                       // bot trap: pretend success
   const email = String(b.email || "").trim().toLowerCase().slice(0, 200);
@@ -130,9 +135,25 @@ async function subscribe(req, env) {
     consented_at: new Date().toISOString(),
     consent_text: String(b.consent_text || "").slice(0, 300),
     page: String(b.page || "").slice(0, 100),
+    lang: b.lang === "fr" ? "fr" : "en",
+    yoga: b.yoga === true,
     status: "subscribed"
   };
-  await env.SUBSCRIBERS.put("sub:" + email, JSON.stringify(record));
+  if (env.BREVO_API_KEY) {
+    const lists = [env.BREVO_LIST_ID, record.lang === "fr" && env.BREVO_LIST_FR, record.yoga && env.BREVO_LIST_YOGA]
+      .filter(Boolean).map(Number).filter(n => n > 0);
+    const r = await fetch("https://api.brevo.com/v3/contacts", {
+      method: "POST",
+      headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", "accept": "application/json" },
+      body: JSON.stringify({ email, updateEnabled: true, listIds: lists,
+        attributes: record.name ? { FIRSTNAME: record.name } : {} })
+    });
+    if (!r.ok && r.status !== 204) {
+      console.log("Brevo signup failed", r.status, await r.text().catch(() => ""));
+      if (!env.SUBSCRIBERS) return json(req, { ok: false, error: "Signup failed" }, 502);
+    }
+  }
+  if (env.SUBSCRIBERS) await env.SUBSCRIBERS.put("sub:" + email, JSON.stringify(record));
   return json(req, { ok: true });
 }
 

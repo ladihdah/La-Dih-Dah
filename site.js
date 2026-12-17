@@ -80,6 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         const r = await fetch(form.dataset.endpoint, { method: "POST", headers: { "content-type": "application/json" },
           body: JSON.stringify({ email, name: f("name").value.trim(), consent: true, website: f("website").value,
+            yoga: !!(f("yoga") && f("yoga").checked), lang: IS_FR ? "fr" : "en",
             consent_text: form.querySelector(".signup-consent").textContent.trim(), page: location.pathname }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.error || "failed");
