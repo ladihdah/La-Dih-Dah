@@ -2,3 +2,9 @@ name = "la-dih-dah-checkout"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 # Secret (set in the Cloudflare dashboard, never in this file): STRIPE_SECRET_KEY
+
+# Brevo newsletter lists (not secret). The API key is a secret: BREVO_API_KEY, set in the Cloudflare dashboard.
+[vars]
+BREVO_LIST_ID = "3"     # Everyone
+BREVO_LIST_FR = "4"     # Français
+BREVO_LIST_YOGA = "5"   # Yoga
