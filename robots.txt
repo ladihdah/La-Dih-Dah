@@ -1,0 +1,25 @@
+# La-Dih-Dah welcomes search engines and AI search assistants.
+User-agent: *
+Allow: /
+Disallow: /cart.html
+Disallow: /order-complete.html
+Disallow: /fr/cart.html
+Disallow: /fr/order-complete.html
+Disallow: /coming-soon.html
+Disallow: /index-full-site.html
+Disallow: /tools/
+Disallow: /checkout-worker/
+
+# AI search (answers in ChatGPT, Claude, Perplexity, Google AI)
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://la-dih-dah.com/sitemap.xml
