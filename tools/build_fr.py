@@ -205,7 +205,7 @@ PAGE = {
     ('<title>Our Story | La-Dih-Dah</title>', '<title>Notre histoire | La-Dih-Dah</title>'),
     ('<div class="eyebrow">FROM MY TABLE TO YOURS</div>', '<div class="eyebrow">DE MA TABLE À LA VÔTRE</div>'),
     ('>Our Story</h1>', '>Notre histoire</h1>'),
-    ('alt="Lenka, founder of La-Dih-Dah"', 'alt="Lenka, fondatrice de La-Dih-Dah"'),
+    ('alt="A freshly hand-poured La-Dih-Dah candle in the maker\'s workshop"', 'alt="Une bougie La-Dih-Dah fraîchement coulée à la main dans l\'atelier"'),
     ('There is something beautiful about the little rituals we create at home. Lighting a candle at the end of a long day. Striking a match and watching the flame catch. Opening a window. Clearing a space. Taking a moment simply because it feels good.',
      "Il y a quelque chose de beau dans les petits rituels que l'on crée à la maison. Allumer une bougie à la fin d'une longue journée. Craquer une allumette et regarder la flamme prendre. Ouvrir une fenêtre. Faire de l'espace. S'accorder un moment simplement parce que ça fait du bien."),
     ('La-Dih-Dah was created for those moments. Each piece I make and choose is brought together with intention — not simply to fill a home with beautiful things, but to help create a home that feels beautiful to live in.',
