@@ -9,7 +9,6 @@ export const SCENTS = {
   winterscape: { name: "Winterscape",     strength: 3, note: "The world goes quiet. Crisp, wintry and fresh — the hush after the first snowfall." },
   amber:       { name: "Sensual Amber",   strength: 3, note: "Stay awhile. Rich, warm and enveloping. Our warmest scent." },
   driftwood:   { name: "Amber & Driftwood", strength: 1, note: "Slow days by the water. A soft, barely-there warmth. Made for small spaces and fragrance-sensitive homes — it sets a mood rather than filling a room. Love a strong throw? Choose Sensual Amber." },
-  patchouli:   { name: "Charred Patchouli", strength: 2, note: "Let the day burn down to embers. Earthy patchouli with a softly smoky edge, like the last ember glowing after a fire. Warm and inviting." },
   pumpkin:     { name: "Pumpkin Caramel", strength: 0, seasonal: true, note: "Sweater weather. Limited seasonal release — creamy pumpkin, warm spice and caramelized sugar. Available while this batch lasts." }
 };
 
@@ -32,7 +31,7 @@ export const LEAD_DAYS = 7;
 /* price in dollars. grams = item weight incl. its own wrapping. Set Dec 14 2026 from Lenka's rounded-up packed weights (packed lb minus the 300 g box).
    multi = surcharge for multi-colour (null = not offered). */
 export const PRODUCTS = [
-  { id: "signature",  section: "candles", name: "Signature Candle",  size: "15 oz", price: 49.95, grams: 1550,  img: "media/shop-signature.jpg", shownLabel: "Shown in Charred Patchouli · our newest scent",
+  { id: "signature",  section: "candles", name: "Signature Candle",  size: "15 oz", price: 49.95, grams: 1550,  img: "media/shop-signature.jpg", shownLabel: "Shown in Charred Patchouli · new scent coming soon",
     desc: "Our statement vessel. Crackling wood wick, hand-poured coconut wax blend.", vessels: ["black", "frosted"], wax: true, multi: 5 },
   { id: "apothecary", section: "candles", name: "Apothecary Candle", size: "13 oz", price: 44.95, grams: 1100,  img: "media/shop-apothecary.jpg", shown: "Sensual Amber",
     desc: "A generous apothecary jar with a crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
@@ -70,14 +69,13 @@ export const FR = {
     winterscape: { name: "Paysage d'hiver", note: "Le monde fait silence. Frais, hivernal et vivifiant — le calme qui suit la première neige." },
     amber:       { name: "Ambre sensuel", note: "Restez un moment. Riche, chaud et enveloppant. Notre parfum le plus chaleureux." },
     driftwood:   { name: "Ambre et bois flotté", note: "Journées douces au bord de l'eau. Une chaleur légère, à peine perceptible. Pensé pour les petites pièces et les personnes sensibles aux parfums — il crée une ambiance plutôt que de remplir la pièce. Vous aimez un parfum intense? Choisissez Ambre sensuel." },
-    patchouli:   { name: "Patchouli fumé", note: "Laissez la journée se consumer en braises. Le caractère terreux du patchouli avec une touche délicatement fumée, comme la dernière braise qui rougeoie après le feu. Chaleureux et invitant." },
     pumpkin:     { name: "Citrouille caramel", note: "Temps de chandail. Édition saisonnière limitée — citrouille crémeuse, épices chaudes et sucre caramélisé. Offert jusqu'à épuisement de ce lot." }
   },
   vessels: { clear: "Transparent", black: "Noir", frosted: "Givré" },
   wax: { white: "Blanc", purple: "Violet", green: "Vert", red: "Rouge", orange: "Orange", pink: "Rose", multi: "Multicolore" },
   boxes: { blue: "Bleu", white: "Blanc", rosegold: "Or rose" },
   products: {
-    signature:  { name: "Bougie Signature", desc: "Notre contenant phare. Mèche de bois crépitante, mélange de cire de coco coulé à la main.", shownLabel: "Illustrée en Patchouli fumé · notre plus récent parfum" },
+    signature:  { name: "Bougie Signature", desc: "Notre contenant phare. Mèche de bois crépitante, mélange de cire de coco coulé à la main.", shownLabel: "Illustrée en Patchouli fumé · nouveau parfum bientôt offert" },
     apothecary: { name: "Bougie Apothicaire", desc: "Un généreux pot d'apothicaire avec mèche de bois crépitante.", shown: "Ambre sensuel" },
     lux9:       { name: "Bougie LUX", desc: "Notre luxe de tous les jours — contenant élégant, mèche de bois crépitante.", shown: "Ambre et bois flotté" },
     madison8:   { name: "Bougie Madison", desc: "Un pot classique avec mèche de bois crépitante. Parfait pour offrir.", shown: "Paysage d'hiver" },

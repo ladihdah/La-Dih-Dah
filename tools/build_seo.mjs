@@ -195,6 +195,7 @@ fs.writeFileSync(path.join(ROOT, "llms.txt"), `# La-Dih-Dah
 
 ## Scents
 ${scents}
+- Charred Patchouli (coming soon): earthy patchouli with a softly smoky edge.
 
 ## Products and prices
 ${prods}

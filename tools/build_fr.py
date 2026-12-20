@@ -58,7 +58,7 @@ STRENGTH_KEY = ('<p class="strength-key">Scent strength: <span>●●● Strong<
 # ---- page by page ----------------------------------------------------------
 PAGE = {
 "index.html": [
-    ('<div class="eyebrow">NEW SCENT · NOW AVAILABLE</div>', '<div class="eyebrow">NOUVEAU PARFUM · MAINTENANT OFFERT</div>'),
+    ('<div class="eyebrow">NEW SCENT · COMING SOON</div>', '<div class="eyebrow">NOUVEAU PARFUM · BIENTÔT</div>'),
     ('For when the day has had enough of you, and you’ve had enough of it. Earthy patchouli with a softly smoky edge, like the last ember glowing after a fire.',
      "Pour les jours qui en ont assez de vous, et vous d'eux. Le patchouli terreux avec une touche délicatement fumée, comme la dernière braise qui rougeoie après le feu."),
     ('class="btn btn-dark">Discover Charred Patchouli</a>', 'class="btn btn-dark">Découvrir Patchouli fumé</a>'),
@@ -155,13 +155,11 @@ PAGE = {
     ('Think of an unhurried walk by the water, when the light turns gold and you take the long way home. Amber &amp; Driftwood brings that feeling indoors.'+'</p>', "Imaginez une promenade sans hâte au bord de l'eau, quand la lumière devient dorée et que vous prenez le chemin le plus long pour rentrer. Ambre et bois flotté ramène cette sensation à la maison."+'</p>'),
     ('Come in. It’s warm here.'+'</p>', 'Entrez. Il fait chaud ici.'+'</p>'),
     ('Pumpkin Caramel smells like the good part of coming home on a chilly day. Pull on your softest sweater and settle in.'+'</p>', 'Citrouille caramel sent le meilleur moment du retour à la maison par une journée fraîche. Enfilez votre chandail le plus doux et installez-vous.'+'</p>'),
-    ('<div class="eyebrow">NEW SCENT · EARTHY · SMOKY</div>', '<div class="eyebrow">NOUVEAU PARFUM · TERREUX · FUMÉ</div>'),
-    ('<div class="strength-tag">●●○ Medium · warm and inviting</div>', '<div class="strength-tag">●●○ Moyen · chaleureux et invitant</div>'),
-    ('class="btn btn-dark" style="margin-top:14px;">Shop Charred Patchouli</a>', 'class="btn btn-dark" style="margin-top:14px;">Magasiner Patchouli fumé</a>'),
+    ('<div class="eyebrow">NEW SCENT · COMING SOON · EARTHY · SMOKY</div>', '<div class="eyebrow">NOUVEAU PARFUM · BIENTÔT · TERREUX · FUMÉ</div>'),
     ('>For when the day has had enough of you, and you’ve had enough of it.</p>', ">Pour les jours qui en ont assez de vous, et vous d'eux.</p>"),
     ('Let the room go quiet. Charred Patchouli brings the earthiness of patchouli with a softly smoky edge, like the last ember glowing after a fire. Throw a blanket over your knees, open the book you’ve been meaning to finish, and let the evening belong to you.',
      "Laissez la pièce faire silence. Patchouli fumé allie le caractère terreux du patchouli à une touche délicatement fumée, comme la dernière braise qui rougeoie après le feu. Posez une couverture sur vos genoux, ouvrez le livre que vous vouliez finir et laissez la soirée vous appartenir."),
-    ('Available in every candle size, vessel and colour</p>', 'Offert dans tous les formats, contenants et couleurs de bougies</p>'),
+    ('Signature LUX candle · 380 g</p>', 'Bougie Signature LUX · 380 g</p>'),
     ('aria-label="Charred Patchouli Signature candle in a frosted vessel"', 'aria-label="Bougie Signature Patchouli fumé dans un contenant givré"'),
     ('<title>Scents | La-Dih-Dah</title>', '<title>Parfums | La-Dih-Dah</title>'),
     ('<div class="eyebrow">THE SCENT EXPERIENCE</div>', "<div class=\"eyebrow\">L'EXPÉRIENCE OLFACTIVE</div>"),
