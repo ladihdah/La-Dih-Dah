@@ -23,7 +23,7 @@ const PAGES = [
    "Magasinez des bougies coulées à la main en petits lots en Ontario : choisissez votre parfum, votre contenant et la couleur de la cire. Coffrets rituels, lampions et fondants. Livraison partout au Canada.",
    "media/collection-banner.jpg"],
   ["scents.html", true,
-   "Winterscape, Sensual Amber, Amber & Driftwood, seasonal Pumpkin Caramel and the new Charred Patchouli: scent notes and strength for every La-Dih-Dah candle.",
+   "Winterscape, Sensual Amber, Amber Driftwood, seasonal Pumpkin Caramel and the new Charred Patchouli: scent notes and strength for every La-Dih-Dah candle.",
    "Paysage d'hiver, Ambre sensuel, Ambre et bois flotté, Citrouille caramel (saisonnier) et le nouveau Patchouli fumé : notes et intensité de chaque bougie La-Dih-Dah.",
    "media/charred-patchouli.jpg"],
   ["story.html", true,

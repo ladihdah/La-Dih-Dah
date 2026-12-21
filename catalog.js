@@ -8,7 +8,7 @@
 export const SCENTS = {
   winterscape: { name: "Winterscape",     strength: 3, note: "The world goes quiet. Crisp, wintry and fresh — the hush after the first snowfall." },
   amber:       { name: "Sensual Amber",   strength: 3, note: "Stay awhile. Rich, warm and enveloping. Our warmest scent." },
-  driftwood:   { name: "Amber & Driftwood", strength: 1, note: "Slow days by the water. A soft, barely-there warmth. Made for small spaces and fragrance-sensitive homes — it sets a mood rather than filling a room. Love a strong throw? Choose Sensual Amber." },
+  driftwood:   { name: "Amber Driftwood", strength: 1, note: "Slow days by the water. A soft, barely-there warmth. Made for small spaces and fragrance-sensitive homes — it sets a mood rather than filling a room. Love a strong throw? Choose Sensual Amber." },
   pumpkin:     { name: "Pumpkin Caramel", strength: 0, seasonal: true, note: "Sweater weather. Limited seasonal release — creamy pumpkin, warm spice and caramelized sugar. Available while this batch lasts." }
 };
 
@@ -35,7 +35,7 @@ export const PRODUCTS = [
     desc: "Our statement vessel. Crackling wood wick, hand-poured coconut wax blend.", vessels: ["black", "frosted"], wax: true, multi: 5 },
   { id: "apothecary", section: "candles", name: "Apothecary Candle", size: "13 oz", price: 44.95, grams: 1100,  img: "media/shop-apothecary.jpg", shown: "Sensual Amber",
     desc: "A generous apothecary jar with a crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
-  { id: "lux9",       section: "candles", name: "LUX Candle",        size: "9 oz",  price: 34.95, grams: 1100,  img: "media/shop-lux9.jpg", shown: "Amber & Driftwood",
+  { id: "lux9",       section: "candles", name: "LUX Candle",        size: "9 oz",  price: 34.95, grams: 1100,  img: "media/shop-lux9.jpg", shown: "Amber Driftwood",
     desc: "Our everyday luxury — sleek vessel, crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
   { id: "madison8",   section: "candles", name: "Madison Candle",    size: "8 oz",  price: 32.95, grams: 1100,  img: "media/shop-madison8.jpg", shown: "Winterscape",
     desc: "A classic jar with a crackling wood wick. Lovely for gifting.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
