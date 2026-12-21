@@ -126,8 +126,8 @@ export const SHIPPING = {
   freeOver: { ON: 75, QC: 125, ATL: 125, PRA: 125, BC: 125, NOR: 125 },  // product subtotal (before tax) for free shipping, by region
   // Quebec is ready to go (rates, free-shipping threshold, delivery days below) but paused until
   // Lenka's bilingual labels arrive. To open it: blocked: {}  (and update cart.html + policies.html wording).
-  blocked: { QC: { en: "We're not shipping to Quebec just yet — bientôt! Please contact us at info@la-dih-dah.com.",
-                   fr: "Nous n'expédions pas encore au Québec — bientôt! Écrivez-nous à info@la-dih-dah.com." } },
+  blocked: { QC: { en: "Shipping to Quebec is coming soon! Write to us at info@la-dih-dah.com and we'll let you know as soon as we ship there.",
+                   fr: "La livraison au Québec arrive bientôt! Écrivez-nous à info@la-dih-dah.com et nous vous aviserons dès que nous y livrerons." } },
   regions: {
     ON: ["ON"],
     QC: ["QC"],
