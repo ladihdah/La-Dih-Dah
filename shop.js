@@ -70,6 +70,34 @@ function renderGrids() {
   document.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => openPicker(b.dataset.id)));
 }
 
+// Ad links: shop.html?item=mini4&scent=driftwood&vessel=black puts that product first, scrolls to it
+// and pre-selects those options. Anything not in the catalog is ignored. (Used by the Facebook ads.)
+const adLink = (() => {
+  const q = new URLSearchParams(location.search), p = PRODUCTS.find(x => x.id === q.get("item"));
+  if (!p) return null;
+  const scent = Object.hasOwn(SCENTS, q.get("scent")) ? q.get("scent") : null;
+  return { p, scent, vessel: p.vessels?.includes(q.get("vessel")) ? q.get("vessel") : null };
+})();
+const AD_PHOTOS = { "mini4-driftwood-black": "media/shop-mini4-amber-driftwood.jpg" };
+
+function showAdProduct() {
+  if (!adLink) return;
+  const { p, scent, vessel } = adLink;
+  const el = document.querySelector(`.card [data-id="${p.id}"]`)?.closest(".card");
+  if (!el) return;
+  el.parentElement.prepend(el);
+  const photo = AD_PHOTOS[[p.id, scent, vessel].join("-")], img = $(".thumb img", el);
+  if (photo && img) {
+    img.loading = "eager"; img.src = asset(photo);
+    const tag = $(".shown-in", el); if (tag) tag.textContent = W.scent(scent);
+  }
+  const go = () => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 110, behavior: "instant" });
+  go();
+  let touched = false;
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(e => addEventListener(e, () => touched = true, { once: true, passive: true }));
+  addEventListener("load", () => { if (!touched) go(); });
+}
+
 let state = {};
 const pills = (name, opts, labeller) =>
   `<div class="opt-row" data-group="${name}">` + opts.map(o =>
@@ -136,6 +164,8 @@ function openPicker(id) {
       </div></div>`;
     $("#keep").onclick = () => $("#picker").close();
   };
+  if (adLink?.p.id === id) ["scent", "vessel"].forEach(g => adLink[g] &&
+    $(`#picker-body [data-group="${g}"] [data-val="${adLink[g]}"]`)?.click());
   update();
   const d = $("#picker"); d.showModal ? d.showModal() : d.setAttribute("open", "");
 }
@@ -175,5 +205,6 @@ function update() {
 }
 
 renderGrids();
+showAdProduct();
 $("#picker-close").addEventListener("click", () => $("#picker").close());
 $("#picker").addEventListener("click", e => { if (e.target.id === "picker") $("#picker").close(); });
