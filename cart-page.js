@@ -9,11 +9,11 @@ const $ = s => document.querySelector(s);
 const money = n => FRN ? n.toFixed(2).replace(".", ",") + " $" : "$" + n.toFixed(2);
 const T = FRN ? {
   empty: "Votre sac est vide.", shop: "Magasiner la collection", fewer: "Moins", more: "Plus", remove: "Retirer",
-  freeAll: "Livraison gratuite partout au Canada!", freeON: "Gratuite en Ontario · ailleurs, calculée au paiement",
-  flat: (a, n) => `${money(a)} partout au Canada (${money(n)} vers les territoires)`,
+  freeAll: "Livraison gratuite dans toutes les provinces!", freeON: "Gratuite en Ontario · ailleurs, calculée au paiement",
+  flat: (a, lo, hi) => `${money(a)} en Ontario · ${money(lo)} à ${money(hi)} ailleurs, calculée au paiement`,
   unlocked: "Vous avez droit à la livraison gratuite!",
-  unlockedON: f => `Livraison gratuite en Ontario! Ailleurs au Canada, gratuite à partir de ${money(f)}.`,
-  freeNote: (a, b) => `Livraison gratuite pour les commandes de ${money(a)} et plus en Ontario, ou de ${money(b)} et plus ailleurs au Canada.`,
+  unlockedON: f => `Livraison gratuite en Ontario! Dans les autres provinces, gratuite à partir de ${money(f)}.`,
+  freeNote: (a, b) => `Livraison gratuite pour les commandes de ${money(a)} et plus en Ontario, ou de ${money(b)} et plus dans les autres provinces.`,
   subject: "Demande de commande", address: "Adresse de livraison :",
   ackMail: "Je comprends que chaque pièce est coulée à la main et peut varier des photos.",
   loading: "Chargement du paiement sécurisé…", unavailable: "Paiement non disponible", shipUnavail: "Livraison non disponible",
@@ -24,11 +24,11 @@ const T = FRN ? {
   soonPay: "Le paiement en ligne ouvre très bientôt. D'ici là, envoyez-nous votre sac et nous confirmerons la livraison et le paiement par courriel."
 } : {
   empty: "Your bag is empty.", shop: "Shop the collection", fewer: "Fewer", more: "More", remove: "Remove",
-  freeAll: "Free shipping across Canada!", freeON: "Free in Ontario · elsewhere worked out at checkout",
-  flat: (a, n) => `${money(a)} flat anywhere in Canada (${money(n)} to the territories)`,
+  freeAll: "Free shipping to every province!", freeON: "Free in Ontario · elsewhere worked out at checkout",
+  flat: (a, lo, hi) => `${money(a)} in Ontario · ${money(lo)}–${money(hi)} elsewhere, worked out at checkout`,
   unlocked: "You've unlocked free shipping!",
-  unlockedON: f => `Free shipping in Ontario unlocked! Elsewhere in Canada, free over ${money(f)}.`,
-  freeNote: (a, b) => `Free shipping on orders over ${money(a)} in Ontario, or over ${money(b)} elsewhere in Canada.`,
+  unlockedON: f => `Free shipping in Ontario unlocked! Other provinces: free over ${money(f)}.`,
+  freeNote: (a, b) => `Free shipping on orders over ${money(a)} in Ontario, or over ${money(b)} in the other provinces.`,
   subject: "Order request", address: "Shipping address:",
   ackMail: "I understand each piece is hand-poured and may vary from the photos.",
   loading: "Loading secure checkout…", unavailable: "Checkout unavailable", shipUnavail: "Shipping unavailable",
@@ -72,7 +72,8 @@ function render() {
   $("#ship-est").textContent = on.error ? on.error
     : subtotal >= fElse ? T.freeAll
     : subtotal >= fON ? T.freeON
-    : T.flat(on.amount, SHIPPING.flat[hasCandle ? "candle" : "small"].NOR);
+    : T.flat(on.amount, ...(r => [Math.min(...r), Math.max(...r)])(
+        Object.entries(SHIPPING.flat[hasCandle ? "candle" : "small"]).filter(([k]) => k !== "ON" && k !== "NOR").map(([, v]) => v)));
   $("#free-note").textContent = subtotal >= fElse ? T.unlocked
     : subtotal >= fON ? T.unlockedON(fElse)
     : T.freeNote(fON, fElse);

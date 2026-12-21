@@ -114,16 +114,17 @@ export function words(lang) {
 }
 
 /* ---------- SHIPPING ----------
-   Simple flat rates (Dec 15 2026, Lenka's choice):
-   - Tealights / melts only:  $4.95 anywhere ($9.95 to the territories)
-   - Any order with a candle or Ritual Box: $11.95 anywhere ($24.95 to the territories)
-     (tealights and melts ride along free with a candle)
-   - Free shipping: $75+ in Ontario, $125+ elsewhere (product subtotal, before tax)
+   Flat rates by region (Dec 21 2026, Lenka's choice):
+   - Tealights / melts only:  $4.95 Ontario, $6.95 other provinces, $9.95 territories
+   - Any order with a candle or Ritual Box: $11.95 Ontario, $15.95 Quebec + Atlantic,
+     $18.95 Prairies, $21.95 BC, $34.95 territories (tealights and melts ride along free)
+   - Free shipping: $75+ in Ontario, $150+ in other provinces, none to the territories
+     (product subtotal, before tax)
    One parcel per order; the box weight is only used for the 15 lb limit. */
 export const SHIPPING = {
   boxGrams: 300,
   maxGrams: 6810,                                                 // 15 lb per parcel
-  freeOver: { ON: 75, QC: 125, ATL: 125, PRA: 125, BC: 125, NOR: 125 },  // product subtotal (before tax) for free shipping, by region
+  freeOver: { ON: 75, QC: 150, ATL: 150, PRA: 150, BC: 150 },  // product subtotal (before tax) for free shipping, by region (none to the territories)
   // Quebec is ready to go (rates, free-shipping threshold, delivery days below) but paused until
   // Lenka's bilingual labels arrive. To open it: blocked: {}  (and update cart.html + policies.html wording).
   blocked: { QC: { en: "Shipping to Quebec is coming soon! Write to us at info@la-dih-dah.com and we'll let you know as soon as we ship there.",
@@ -137,8 +138,8 @@ export const SHIPPING = {
     NOR: ["YT", "NT", "NU"]
   },
   flat: {
-    small:  { std: 4.95,  NOR: 9.95 },
-    candle: { std: 11.95, NOR: 24.95 }
+    small:  { ON: 4.95,  QC: 6.95,  ATL: 6.95,  PRA: 6.95,  BC: 6.95,  NOR: 9.95 },
+    candle: { ON: 11.95, QC: 15.95, ATL: 15.95, PRA: 18.95, BC: 21.95, NOR: 34.95 }
   },
   label: "Tracked shipping",
   label_fr: "Livraison avec suivi",
@@ -196,7 +197,7 @@ export function shippingQuote(province, totalGrams, subtotal, hasCandle = true, 
   const free = SHIPPING.freeOver && SHIPPING.freeOver[region];
   if (free && subtotal >= free) return { amount: 0, label: (fr ? "Livraison gratuite · " : "Free shipping · ") + label, min, max };
   const r = SHIPPING.flat[hasCandle ? "candle" : "small"];
-  return { amount: region === "NOR" ? r.NOR : r.std, label, min, max };
+  return { amount: r[region], label, min, max };
 }
 
 export function maxShipping(totalGrams, subtotal = 0, hasCandle = true) {
