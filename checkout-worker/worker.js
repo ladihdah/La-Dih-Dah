@@ -111,7 +111,7 @@ async function updateShipping(req, env) {
   const q = shippingQuote(String(addr.state || "").toUpperCase(), Number(session.metadata.grams), Number(session.metadata.subtotal), session.metadata.candle !== "0", lang);
   if (q.error) return json(req, { type: "error", message: q.error });
   await stripe(env, "POST", "checkout/sessions/" + checkout_session_id, {
-    shipping_options: [rate(q.label, q.amount, q.min, q.max)]
+    shipping_options: [rate(q.label, q.amount, q.min, q.max), ...(q.express ? [rate(q.express.label, q.express.amount, q.express.min, q.express.max)] : [])]
   });
   return json(req, { type: "object", value: { succeeded: true } });
 }

@@ -141,6 +141,12 @@ export const SHIPPING = {
     small:  { ON: 4.95,  QC: 6.95,  ATL: 6.95,  PRA: 6.95,  BC: 6.95,  NOR: 9.95 },
     candle: { ON: 13.95, QC: 17.95, ATL: 17.95, PRA: 20.95, BC: 23.95, NOR: 34.95 }
   },
+  // Optional faster choice: UPS Express Saver (next business day), at Lenka's real UPS cost.
+  // Never free. Add a region here once its UPS price is known (Dec 21 2026: Ontario quoted $39.12).
+  express: { ON: 39.95 },
+  expressDays: { ON: [1, 1] },
+  expressLabel: "UPS Express — next business day",
+  expressLabel_fr: "UPS Express — prochain jour ouvrable",
   label: "Tracked shipping",
   label_fr: "Livraison avec suivi",
   days: { ON: [2, 4], QC: [2, 5], ATL: [3, 6], PRA: [4, 7], BC: [4, 8], NOR: [7, 14] }
@@ -195,9 +201,12 @@ export function shippingQuote(province, totalGrams, subtotal, hasCandle = true, 
   const [min, max] = SHIPPING.days[region];
   const label = fr ? SHIPPING.label_fr : SHIPPING.label;
   const free = SHIPPING.freeOver && SHIPPING.freeOver[region];
-  if (free && subtotal >= free) return { amount: 0, label: (fr ? "Livraison gratuite · " : "Free shipping · ") + label, min, max };
+  const fast = SHIPPING.express[region] ? { amount: SHIPPING.express[region], label: fr ? SHIPPING.expressLabel_fr : SHIPPING.expressLabel,
+    min: SHIPPING.expressDays[region][0], max: SHIPPING.expressDays[region][1] } : null;
+  const std = label + (fr ? " · Postes Canada" : " · Canada Post");
+  if (free && subtotal >= free) return { amount: 0, label: (fr ? "Livraison gratuite · " : "Free shipping · ") + std, min, max, express: fast };
   const r = SHIPPING.flat[hasCandle ? "candle" : "small"];
-  return { amount: r[region], label, min, max };
+  return { amount: r[region], label: std, min, max, express: fast };
 }
 
 export function maxShipping(totalGrams, subtotal = 0, hasCandle = true) {
