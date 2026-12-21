@@ -116,8 +116,8 @@ export function words(lang) {
 /* ---------- SHIPPING ----------
    Flat rates by region (Dec 21 2026, Lenka's choice):
    - Tealights / melts only:  $4.95 Ontario, $6.95 other provinces, $9.95 territories
-   - Any order with a candle or Ritual Box: $11.95 Ontario, $15.95 Quebec + Atlantic,
-     $18.95 Prairies, $21.95 BC, $34.95 territories (tealights and melts ride along free)
+   - Any order with a candle or Ritual Box: $13.95 Ontario, $17.95 Quebec + Atlantic,
+     $20.95 Prairies, $23.95 BC, $34.95 territories (tealights and melts ride along free)
    - Free shipping: $75+ in Ontario, $150+ in other provinces, none to the territories
      (product subtotal, before tax)
    One parcel per order; the box weight is only used for the 15 lb limit. */
@@ -139,7 +139,7 @@ export const SHIPPING = {
   },
   flat: {
     small:  { ON: 4.95,  QC: 6.95,  ATL: 6.95,  PRA: 6.95,  BC: 6.95,  NOR: 9.95 },
-    candle: { ON: 11.95, QC: 15.95, ATL: 15.95, PRA: 18.95, BC: 21.95, NOR: 34.95 }
+    candle: { ON: 13.95, QC: 17.95, ATL: 17.95, PRA: 20.95, BC: 23.95, NOR: 34.95 }
   },
   label: "Tracked shipping",
   label_fr: "Livraison avec suivi",
