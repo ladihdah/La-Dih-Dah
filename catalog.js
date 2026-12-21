@@ -143,7 +143,7 @@ export const SHIPPING = {
   },
   // Optional faster choice: UPS Express Saver (next business day), at Lenka's real UPS cost.
   // Never free. Add a region here once its UPS price is known (Dec 21 2026: Ontario quoted $39.12).
-  express: { ON: 39.95 },
+  express: {},   // paused Dec 21 2026 until UPS discount is confirmed (was ON: 39.95)
   expressDays: { ON: [1, 1] },
   expressLabel: "UPS Express — next business day",
   expressLabel_fr: "UPS Express — prochain jour ouvrable",
