@@ -43,13 +43,13 @@ export const PRODUCTS = [
     desc: "Small but mighty — a little ceremony, crackling wood wick and all.", vessels: ["clear", "black", "frosted"], wax: true, multi: 3 },
 
   { id: "ritual9",  section: "ritual", name: "The Luxury Ritual Box",       size: "9 oz",  price: 125, grams: 1100, img: "media/shop-ritual.jpg", shownLabel: "Shown: white box · yours comes in blue",
-    desc: "9 oz wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · white crystal stick · blue presentation box. (Ritual matches are included at our markets only — carriers can't ship matches.)",
+    desc: "9 oz wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · white crystal stick · dried flowers chosen by Lenka · blue presentation box. (Ritual matches are included at our markets only — carriers can't ship matches.)",
     vessels: ["clear", "black", "frosted"], wax: true, multi: null, box: ["blue"] },
   { id: "ritual13", section: "ritual", name: "The Apothecary Ritual Box", size: "13 oz", price: 145, grams: 2000, img: "media/shop-ritual.jpg", shownLabel: "Shown: white box · yours holds the 13 oz jar",
-    desc: "13 oz Apothecary wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · white crystal stick · presentation box in white or rose gold. (Ritual matches are included at our markets only — carriers can't ship matches.)",
+    desc: "13 oz Apothecary wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · white crystal stick · dried flowers chosen by Lenka · presentation box in white or rose gold. (Ritual matches are included at our markets only — carriers can't ship matches.)",
     vessels: ["clear", "black", "frosted"], wax: true, multi: null, box: ["white", "rosegold"] },
   { id: "ritual15", section: "ritual", name: "The Grand Luxury Ritual Box", size: "15 oz", price: 145, grams: 2000, img: "media/shop-ritual.jpg", shownLabel: "Shown in the white gift box",
-    desc: "15 oz wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · white crystal stick · presentation box in white or rose gold. (Ritual matches are included at our markets only — carriers can't ship matches.)",
+    desc: "15 oz wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · white crystal stick · dried flowers chosen by Lenka · presentation box in white or rose gold. (Ritual matches are included at our markets only — carriers can't ship matches.)",
     vessels: ["black", "frosted"], wax: true, multi: null, box: ["white", "rosegold"] },
 
   { id: "tea3",    section: "small", name: "Tealights", size: "3-pack", price: 5.95,  grams: 160, img: "media/shop-tea3.jpg",
@@ -84,11 +84,11 @@ export const FR = {
     madison8:   { name: "Bougie Madison", desc: "Un pot classique avec mèche de bois crépitante. Parfait pour offrir.", shown: "Paysage d'hiver" },
     mini4:      { name: "Mini bougie", desc: "Petite mais puissante — un petit rituel, mèche de bois crépitante incluse.", shown: "Citrouille caramel" },
     ritual9:    { name: "Le coffret rituel de luxe", shownLabel: "Coffret blanc illustré · le vôtre est bleu",
-      desc: "Bougie à mèche de bois de 9 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · bâton de cristal blanc · coffret de présentation bleu. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
+      desc: "Bougie à mèche de bois de 9 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · bâton de cristal blanc · fleurs séchées choisies par Lenka · coffret de présentation bleu. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
     ritual13:   { name: "Le coffret rituel Apothicaire", shownLabel: "Coffret blanc illustré · le vôtre contient le pot de 13 oz",
-      desc: "Bougie Apothicaire à mèche de bois de 13 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · bâton de cristal blanc · coffret de présentation blanc ou or rose. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
+      desc: "Bougie Apothicaire à mèche de bois de 13 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · bâton de cristal blanc · fleurs séchées choisies par Lenka · coffret de présentation blanc ou or rose. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
     ritual15:   { name: "Le grand coffret rituel de luxe", shownLabel: "Illustré dans le coffret-cadeau blanc",
-      desc: "Bougie à mèche de bois de 15 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · bâton de cristal blanc · coffret de présentation blanc ou or rose. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
+      desc: "Bougie à mèche de bois de 15 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · bâton de cristal blanc · fleurs séchées choisies par Lenka · coffret de présentation blanc ou or rose. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
     tea3:    { name: "Lampions", size: "Paquet de 3", desc: "Trois lampions coulés à la main dans une boîte-cadeau transparente." },
     tea6:    { name: "Lampions", size: "Paquet de 6", desc: "Six lampions coulés à la main dans une boîte kraft à fenêtre." },
     melt6:   { name: "Fondants parfumés", size: "6 cubes", desc: "Coquille de six cubes. Déposez-en un dans votre brûleur — aucune flamme nécessaire." },
@@ -123,13 +123,13 @@ export function words(lang) {
    - Tealights / melts only:  $4.95 Ontario, $6.95 other provinces, $9.95 territories
    - Any order with a candle or Ritual Box: $13.95 Ontario, $17.95 Quebec + Atlantic,
      $20.95 Prairies, $23.95 BC, $34.95 territories (tealights and melts ride along free)
-   - Free shipping: $75+ in Ontario, $150+ in other provinces, none to the territories
+   - Free shipping: $75+ in Ontario, $150+ in other provinces, $175+ to the territories (Dec 23 2026)
      (product subtotal, before tax)
    One parcel per order; the box weight is only used for the 15 lb limit. */
 export const SHIPPING = {
   boxGrams: 300,
   maxGrams: 6810,                                                 // 15 lb per parcel
-  freeOver: { ON: 75, QC: 150, ATL: 150, PRA: 150, BC: 150 },  // product subtotal (before tax) for free shipping, by region (none to the territories)
+  freeOver: { ON: 75, QC: 150, ATL: 150, PRA: 150, BC: 150, NOR: 175 },  // product subtotal (before tax) for free shipping, by region
   // Quebec is ready to go (rates, free-shipping threshold, delivery days below) but paused until
   // Lenka's bilingual labels arrive. To open it: blocked: {}  (and update cart.html + policies.html wording).
   blocked: { QC: { en: "Shipping to Quebec is coming soon! Write to us at info@la-dih-dah.com and we'll let you know as soon as we ship there.",

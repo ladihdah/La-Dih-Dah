@@ -9,11 +9,12 @@ const $ = s => document.querySelector(s);
 const money = n => FRN ? n.toFixed(2).replace(".", ",") + " $" : "$" + n.toFixed(2);
 const T = FRN ? {
   empty: "Votre sac est vide.", shop: "Magasiner la collection", fewer: "Moins", more: "Plus", remove: "Retirer",
-  freeAll: "Livraison gratuite dans toutes les provinces!", freeON: "Gratuite en Ontario · ailleurs, calculée au paiement",
+  freeAll: "Livraison gratuite dans toutes les provinces!", freeAllT: "Livraison gratuite partout où nous livrons au Canada!", freeON: "Gratuite en Ontario · ailleurs, calculée au paiement",
   flat: (a, lo, hi) => `${money(a)} en Ontario · ${money(lo)} à ${money(hi)} ailleurs, calculée au paiement`,
   unlocked: "Vous avez droit à la livraison gratuite!",
+  unlockedProv: f => `Livraison gratuite dans toutes les provinces! Dans les territoires, gratuite à partir de ${money(f)}.`,
   unlockedON: f => `Livraison gratuite en Ontario! Dans les autres provinces, gratuite à partir de ${money(f)}.`,
-  freeNote: (a, b) => `Livraison gratuite pour les commandes de ${money(a)} et plus en Ontario, ou de ${money(b)} et plus dans les autres provinces.`,
+  freeNote: (a, b, c) => `Livraison gratuite pour les commandes de ${money(a)} et plus en Ontario, de ${money(b)} et plus dans les autres provinces, ou de ${money(c)} et plus dans les territoires.`,
   subject: "Demande de commande", address: "Adresse de livraison :",
   ackMail: "Je comprends que chaque pièce est coulée à la main et peut varier des photos.",
   loading: "Chargement du paiement sécurisé…", unavailable: "Paiement non disponible", shipUnavail: "Livraison non disponible",
@@ -24,11 +25,12 @@ const T = FRN ? {
   soonPay: "Le paiement en ligne ouvre très bientôt. D'ici là, envoyez-nous votre sac et nous confirmerons la livraison et le paiement par courriel."
 } : {
   empty: "Your bag is empty.", shop: "Shop the collection", fewer: "Fewer", more: "More", remove: "Remove",
-  freeAll: "Free shipping to every province!", freeON: "Free in Ontario · elsewhere worked out at checkout",
+  freeAll: "Free shipping to every province!", freeAllT: "Free shipping anywhere we ship in Canada!", freeON: "Free in Ontario · elsewhere worked out at checkout",
   flat: (a, lo, hi) => `${money(a)} in Ontario · ${money(lo)}–${money(hi)} elsewhere, worked out at checkout`,
   unlocked: "You've unlocked free shipping!",
+  unlockedProv: f => `You've unlocked free shipping to every province! Territories: free over ${money(f)}.`,
   unlockedON: f => `Free shipping in Ontario unlocked! Other provinces: free over ${money(f)}.`,
-  freeNote: (a, b) => `Free shipping on orders over ${money(a)} in Ontario, or over ${money(b)} in the other provinces.`,
+  freeNote: (a, b, c) => `Free shipping on orders over ${money(a)} in Ontario, ${money(b)} in the other provinces, or ${money(c)} in the territories.`,
   subject: "Order request", address: "Shipping address:",
   ackMail: "I understand each piece is hand-poured and may vary from the photos.",
   loading: "Loading secure checkout…", unavailable: "Checkout unavailable", shipUnavail: "Shipping unavailable",
@@ -68,15 +70,17 @@ function render() {
   $("#subtotal").textContent = money(subtotal);
   const hasCandle = orderHasCandle(getCart());
   const on = shippingQuote("ON", grams, subtotal, hasCandle, LANG);
-  const fON = SHIPPING.freeOver.ON, fElse = SHIPPING.freeOver.BC;
+  const fON = SHIPPING.freeOver.ON, fElse = SHIPPING.freeOver.BC, fNor = SHIPPING.freeOver.NOR;
   $("#ship-est").textContent = on.error ? on.error
+    : subtotal >= fNor ? T.freeAllT
     : subtotal >= fElse ? T.freeAll
     : subtotal >= fON ? T.freeON
     : T.flat(on.amount, ...(r => [Math.min(...r), Math.max(...r)])(
         Object.entries(SHIPPING.flat[hasCandle ? "candle" : "small"]).filter(([k]) => k !== "ON" && k !== "NOR").map(([, v]) => v)));
-  $("#free-note").textContent = subtotal >= fElse ? T.unlocked
+  $("#free-note").textContent = subtotal >= fNor ? T.unlocked
+    : subtotal >= fElse ? T.unlockedProv(fNor)
     : subtotal >= fON ? T.unlockedON(fElse)
-    : T.freeNote(fON, fElse);
+    : T.freeNote(fON, fElse, fNor);
 }
 
 function mailtoOrder() {
