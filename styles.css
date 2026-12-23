@@ -569,3 +569,6 @@ button.buy-link { background: none; border: none; border-bottom: 1px solid var(-
 @media (max-width: 600px) {
   .hero-film .hero-cta { position: static; transform: none; display: block; margin: 0; border: 0; border-radius: 0; text-align: center; padding: 16px; }
 }
+
+/* free-shipping line at the top of the shop page */
+.free-ship { font-weight: 600; margin: 14px auto 0; max-width: 560px; }

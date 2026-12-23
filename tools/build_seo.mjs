@@ -201,8 +201,8 @@ ${scents}
 ${prods}
 
 ## Shipping
-- Ships within Canada (Quebec coming soon). Flat $4.95 for tealights/melts only; $11.95 with any candle or Ritual Box.
-- Free shipping over $75 in Ontario and over $125 elsewhere in Canada (products, before tax).
+- Ships within Canada (Quebec coming soon). Flat rates by region: tealights/melts only $4.95 in Ontario, $6.95 other provinces; with any candle or Ritual Box $13.95 Ontario, $17.95 Quebec/Atlantic, $20.95 Prairies, $23.95 BC ($34.95 territories).
+- Free shipping over $75 in Ontario and over $150 in the other provinces (products, before tax).
 
 ## Pages
 - [Shop](${SITE}/shop.html)

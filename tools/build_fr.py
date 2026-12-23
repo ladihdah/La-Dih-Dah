@@ -120,6 +120,7 @@ PAGE = {
     ('>Shop the Collection</h1>', '>Magasiner la collection</h1>'),
     ('Hand-poured in Ontario · coconut wax blend · crackling wood wicks', "Coulées à la main en Ontario · mélange de cire de coco · mèches de bois crépitantes"),
     STRENGTH_KEY,
+    ('Free shipping over $75 in Ontario · over $150 in the other provinces', 'Livraison gratuite dès 75 $ en Ontario · dès 150 $ dans les autres provinces'),
     ('<div class="eyebrow">CHOOSE YOUR SCENT, VESSEL &amp; COLOUR</div>', '<div class="eyebrow">CHOISISSEZ VOTRE PARFUM, CONTENANT ET COULEUR</div>'),
     ('<h2 class="title">Candles</h2>', '<h2 class="title">Bougies</h2>'),
     ('Every candle comes in Winterscape, Sensual Amber or Amber Driftwood — or our limited Pumpkin Caramel. Pick a clear, black or frosted vessel and your wax colour: white, purple, green, red, orange, pink or multi-colour.',
