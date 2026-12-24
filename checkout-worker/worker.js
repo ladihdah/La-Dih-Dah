@@ -127,17 +127,17 @@ const LIST_MAIL = {
   en: {
     yogaSubject: "You're on the La-Dih-Dah Yoga list", subject: "You're on the La-Dih-Dah list",
     hello: n => n ? `Hi ${n},` : "Hello,",
-    yoga: "Thank you for saving your spot. You're on the first-class list for La-Dih-Dah Yoga, and I'll write to you as soon as the first class is ready.",
-    list: "Thank you for signing up. You're on the list, and I'll write to you about new scents, market dates and offers.",
-    close: "Until then, light a candle tonight and take a few slow breaths.", sign: "From my table to yours,",
+    yoga: "I'm so happy you're here. Your spot on the La-Dih-Dah Yoga list is saved, and you'll be among the first to know when our first class is ready.",
+    list: "I'm so happy you're here. You're on the list, and you'll be among the first to hear about new scents, market dates and little offers.",
+    close: "Until then, here's a small invitation. Light a candle tonight, put your feet up, and take a few slow breaths. This little moment is just for you.", sign: "With warmth, from my table to yours,",
     foot: "You're receiving this because you signed up at la-dih-dah.com. To leave the list, reply with the word \"unsubscribe\"."
   },
   fr: {
     yogaSubject: "Vous êtes sur la liste de La-Dih-Dah Yoga", subject: "Vous êtes sur la liste de La-Dih-Dah",
     hello: n => n ? `Bonjour ${n},` : "Bonjour,",
-    yoga: "Merci d'avoir réservé votre place. Vous êtes sur la liste du premier cours de La-Dih-Dah Yoga, et je vous écrirai dès que le premier cours sera prêt.",
-    list: "Merci de votre inscription. Vous êtes sur la liste, et je vous écrirai au sujet des nouveaux parfums, des dates de marchés et des offres.",
-    close: "D'ici là, allumez une bougie ce soir et prenez quelques respirations lentes.", sign: "De ma table à la vôtre,",
+    yoga: "Je suis si heureuse de vous accueillir. Votre place sur la liste de La-Dih-Dah Yoga est réservée, et vous serez parmi les premières personnes à savoir quand notre premier cours sera prêt.",
+    list: "Je suis si heureuse de vous accueillir. Vous êtes sur la liste, et vous serez parmi les premières personnes informées des nouveaux parfums, des dates de marchés et de nos petites offres.",
+    close: "D'ici là, voici une petite invitation. Allumez une bougie ce soir, installez-vous confortablement et respirez lentement. Ce petit moment est juste pour vous.", sign: "Chaleureusement, de ma table à la vôtre,",
     foot: "Vous recevez ce courriel parce que vous vous êtes inscrit(e) sur la-dih-dah.com. Pour quitter la liste, répondez avec le mot « désabonner »."
   }
 };
@@ -162,6 +162,7 @@ async function sendConfirmation(env, record) {
     const id = "La-Dih-Dah · PO Box 353, STN Main, Rockland ON  K4K 1K4 · " + SHOP_EMAIL;
     const html = `<html lang="en"><body style="margin:0;background:#F6F1E7;padding:32px 16px"><div style="max-width:520px;margin:0 auto;font-family:Georgia,serif;font-size:18px;line-height:1.6;color:#1E1C19">`
       + `<img src="https://la-dih-dah.com/logo-moon.png" alt="La-Dih-Dah" width="150" style="display:block;margin:0 auto 24px">`
+      + `<img src="https://la-dih-dah.com/media/film-winterscape.jpg" alt="A La-Dih-Dah candle burning · Une bougie La-Dih-Dah allumée" width="340" style="display:block;width:100%;max-width:340px;height:auto;margin:0 auto 28px;border-radius:6px">`
       + both.map(([l, m]) => `<div lang="${l}">` + lines(m).map(x => `<p>${x}</p>`).join("") + `<p>${m.sign}<br><em>Lenka</em></p></div>`)
           .join(`<hr style="border:0;border-top:1px solid #C9B88F;margin:28px 0">`)
       + `<p style="font-family:Arial,sans-serif;font-size:13px;color:#5A5245;border-top:1px solid #C9B88F;padding-top:16px;margin-top:32px">${LIST_MAIL.en.foot}<br><span lang="fr">${LIST_MAIL.fr.foot}</span><br>${id}</p></div></body></html>`;
