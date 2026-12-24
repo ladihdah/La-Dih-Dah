@@ -123,7 +123,62 @@ async function updateShipping(req, env) {
      BREVO_LIST_YOGA    list for people who want yoga news (optional)
    Also keeps a copy in the KV namespace SUBSCRIBERS if it is bound.
    Each record keeps proof of consent (CASL): date, exact wording shown, and the page. No IP address is kept. */
-async function subscribe(req, env) {
+const LIST_MAIL = {
+  en: {
+    yogaSubject: "You're on the La-Dih-Dah Yoga list", subject: "You're on the La-Dih-Dah list",
+    hello: n => n ? `Hi ${n},` : "Hello,",
+    yoga: "Thank you for saving your spot. You're on the first-class list for La-Dih-Dah Yoga, and I'll write to you as soon as the first class is ready.",
+    list: "Thank you for signing up. You're on the list, and I'll write to you about new scents, market dates and offers.",
+    close: "Until then, light a candle tonight and take a few slow breaths.", sign: "From my table to yours,",
+    foot: "You're receiving this because you signed up at la-dih-dah.com. To leave the list, reply with the word \"unsubscribe\"."
+  },
+  fr: {
+    yogaSubject: "Vous êtes sur la liste de La-Dih-Dah Yoga", subject: "Vous êtes sur la liste de La-Dih-Dah",
+    hello: n => n ? `Bonjour ${n},` : "Bonjour,",
+    yoga: "Merci d'avoir réservé votre place. Vous êtes sur la liste du premier cours de La-Dih-Dah Yoga, et je vous écrirai dès que le premier cours sera prêt.",
+    list: "Merci de votre inscription. Vous êtes sur la liste, et je vous écrirai au sujet des nouveaux parfums, des dates de marchés et des offres.",
+    close: "D'ici là, allumez une bougie ce soir et prenez quelques respirations lentes.", sign: "De ma table à la vôtre,",
+    foot: "Vous recevez ce courriel parce que vous vous êtes inscrit(e) sur la-dih-dah.com. Pour quitter la liste, répondez avec le mot « désabonner »."
+  }
+};
+const SHOP_EMAIL = "info@la-dih-dah.com";
+
+async function brevo(env, method, path, body) {
+  return fetch("https://api.brevo.com/v3/" + path, { method,
+    headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
+    ...(body ? { body: JSON.stringify(body) } : {}) });
+}
+
+/* Confirmation to the person + a note to Lenka. Only for people new to the list, so nobody can be
+   emailed repeatedly through the form. A failure here never breaks the signup itself. */
+async function sendConfirmation(env, record) {
+  try {
+    // letters only: the form is public, so a "name" must not be able to carry links or code
+    const name = /^[\p{L}\p{M}' .-]{1,40}$/u.test(record.name) && !/\.\S/.test(record.name) ? record.name : "";
+    // one bilingual email: English first, French second
+    const both = [["en", LIST_MAIL.en], ["fr", LIST_MAIL.fr]];
+    const lines = m => [m.hello(name), record.yoga ? m.yoga : m.list, m.close];
+    const subject = both.map(([, m]) => record.yoga ? m.yogaSubject : m.subject).join(" · ");
+    const id = "La-Dih-Dah · PO Box 353, STN Main, Rockland ON  K4K 1K4 · " + SHOP_EMAIL;
+    const html = `<html lang="en"><body style="margin:0;background:#F6F1E7;padding:32px 16px"><div style="max-width:520px;margin:0 auto;font-family:Georgia,serif;font-size:18px;line-height:1.6;color:#1E1C19">`
+      + `<img src="https://la-dih-dah.com/logo-moon.png" alt="La-Dih-Dah" width="150" style="display:block;margin:0 auto 24px">`
+      + both.map(([l, m]) => `<div lang="${l}">` + lines(m).map(x => `<p>${x}</p>`).join("") + `<p>${m.sign}<br><em>Lenka</em></p></div>`)
+          .join(`<hr style="border:0;border-top:1px solid #C9B88F;margin:28px 0">`)
+      + `<p style="font-family:Arial,sans-serif;font-size:13px;color:#5A5245;border-top:1px solid #C9B88F;padding-top:16px;margin-top:32px">${LIST_MAIL.en.foot}<br><span lang="fr">${LIST_MAIL.fr.foot}</span><br>${id}</p></div></body></html>`;
+    const text = [...both.flatMap(([, m]) => [...lines(m), m.sign + "\nLenka", "—"]), ...both.map(([, m]) => m.foot), id].join("\n\n");
+    const sender = { name: "Lenka at La-Dih-Dah", email: SHOP_EMAIL };
+    const sent = await Promise.all([
+      brevo(env, "POST", "smtp/email", { sender, to: [{ email: record.email }], replyTo: { email: SHOP_EMAIL },
+        subject, htmlContent: html, textContent: text }),
+      brevo(env, "POST", "smtp/email", { sender, to: [{ email: SHOP_EMAIL }],
+        subject: record.yoga ? "New yoga sign-up" : "New newsletter sign-up",
+        textContent: `${name || "Someone"} (${record.email}) just joined from ${record.lang === "fr" ? "the French site" : "the English site"}.` })
+    ]);
+    for (const r of sent) if (!r.ok) console.log("Confirmation email failed", r.status, await r.text().catch(() => ""));
+  } catch (err) { console.log("Confirmation email failed", String(err)); }
+}
+
+async function subscribe(req, env, ctx) {
   if (!env.BREVO_API_KEY && !env.SUBSCRIBERS) return json(req, { ok: false, error: "Signup isn't switched on yet" }, 503);
   const b = await req.json().catch(() => ({}));
   if (b.website) return json(req, { ok: true });                       // bot trap: pretend success
@@ -142,6 +197,11 @@ async function subscribe(req, env) {
   if (env.BREVO_API_KEY) {
     const lists = [env.BREVO_LIST_ID, record.lang === "fr" && env.BREVO_LIST_FR, record.yoga && env.BREVO_LIST_YOGA]
       .filter(Boolean).map(Number).filter(n => n > 0);
+    // already on this list? then no second confirmation
+    const newest = Number(record.yoga ? env.BREVO_LIST_YOGA || env.BREVO_LIST_ID : env.BREVO_LIST_ID);
+    const before = await brevo(env, "GET", "contacts/" + encodeURIComponent(email)).catch(() => null);
+    const known = before && before.ok ? await before.json().catch(() => ({})) : null;
+    const isNew = !!before && (before.status === 404 || (!!known && !(known.listIds || []).includes(newest)));
     const r = await fetch("https://api.brevo.com/v3/contacts", {
       method: "POST",
       headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", "accept": "application/json" },
@@ -153,6 +213,9 @@ async function subscribe(req, env) {
       console.log("Brevo signup failed", r.status, t);
       let code = ""; try { code = JSON.parse(t).code || ""; } catch {}
       if (!env.SUBSCRIBERS) return json(req, { ok: false, error: `Brevo ${r.status} ${code}`.trim() }, 502);
+    } else if (isNew) {
+      const job = sendConfirmation(env, record);
+      if (ctx && ctx.waitUntil) ctx.waitUntil(job); else await job;
     }
   }
   if (env.SUBSCRIBERS) await env.SUBSCRIBERS.put("sub:" + email, JSON.stringify(record));
@@ -167,14 +230,14 @@ async function status(req, env) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     const { pathname } = new URL(req.url);
     try {
       if (req.method === "POST" && pathname === "/create-checkout") return await createCheckout(req, env);
       if (req.method === "POST" && pathname === "/shipping") return await updateShipping(req, env);
       if (req.method === "GET" && pathname === "/status") return await status(req, env);
-      if (req.method === "POST" && pathname === "/subscribe") return await subscribe(req, env);
+      if (req.method === "POST" && pathname === "/subscribe") return await subscribe(req, env, ctx);
       return json(req, { ok: true, service: "la-dih-dah checkout" });
     } catch (e) {
       return json(req, { type: "error", error: e.message, message: "Something went wrong — please try again." }, 500);
