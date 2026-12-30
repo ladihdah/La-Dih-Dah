@@ -98,7 +98,7 @@ PAGE = {
     ('alt="LUX Candle in Amber Driftwood"', 'alt="Bougie LUX, Ambre et bois flotté"'),
     ('<h3 class="card-title">LUX Candle</h3>', '<h3 class="card-title">Bougie LUX</h3>'),
     ('<p class="card-desc">Crackling wood wick · hand-poured coconut wax blend</p>', '<p class="card-desc">Mèche de bois crépitante · mélange de cire de coco coulé à la main</p>'),
-    ('<span class="price">$34.95</span>', '<span class="price">34,95 $</span>'),
+    ('<span class="price">$36.95</span>', '<span class="price">36,95 $</span>'),
     ('alt="Apothecary Candle in Sensual Amber"', 'alt="Bougie Apothicaire, Ambre sensuel"'),
     ('<h3 class="card-title">Apothecary Candle</h3>', '<h3 class="card-title">Bougie Apothicaire</h3>'),
     ('<span class="price">$44.95</span>', '<span class="price">44,95 $</span>'),
