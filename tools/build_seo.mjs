@@ -188,7 +188,7 @@ fs.writeFileSync(path.join(ROOT, "llms.txt"), `# La-Dih-Dah
 ## About
 - Handmade in small batches in Rockland, Ontario (not mass-produced).
 - Coconut wax blend; crackling wood wicks on all candles (tealights excepted).
-- Customers choose scent, vessel (clear, black or frosted, depending on the size; the 8 oz Madison comes in clear only) and wax colour, including layered multi-colour.
+- Customers choose scent, vessel (clear, black or frosted, depending on the size; the 8 oz Madison and 13 oz Apothecary come in clear only) and wax colour, including layered multi-colour.
 - Colours not on hand are poured to order (allow up to 7 days before shipping).
 - Contact: info@la-dih-dah.com. Mailing address: PO Box 353, STN Main, Rockland ON K4K 1K4. Also sells at local markets.
 - La-Dih-Dah Yoga (hatha yoga, mindful movement) is coming soon to Rockland.
