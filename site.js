@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
             consent_text: form.querySelector(".signup-consent").textContent.trim(), page: location.pathname }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error((d.error || "failed") + " · " + r.status);
-        form.reset(); msg.textContent = TX.thanks;
+        form.reset(); msg.textContent = TX.thanks + (d.mail ? " [test: " + d.mail + "]" : "");
       } catch (err) {
         // the small code after the message helps diagnose problems (no personal info in it)
         msg.innerHTML = TX.fail + ' <small style="opacity:.6">(' + String(err.message || err).replace(/[<>&]/g, "") + ')</small>';

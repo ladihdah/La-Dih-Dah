@@ -175,8 +175,16 @@ async function sendConfirmation(env, record) {
         subject: record.yoga ? "New yoga sign-up" : "New newsletter sign-up",
         textContent: `${name || "Someone"} (${record.email}) just joined from ${record.lang === "fr" ? "the French site" : "the English site"}.` })
     ]);
-    for (const r of sent) if (!r.ok) console.log("Confirmation email failed", r.status, await r.text().catch(() => ""));
-  } catch (err) { console.log("Confirmation email failed", String(err)); }
+    const notes = [];
+    for (const r of sent) {
+      if (r.ok) { notes.push("sent"); continue; }
+      const t = await r.text().catch(() => "");
+      console.log("Confirmation email failed", r.status, t);
+      let why = {}; try { why = JSON.parse(t); } catch {}
+      notes.push(`${r.status} ${why.code || ""} ${String(why.message || "").replace(/[0-9a-f]*[.:][0-9a-f.:]{4,}/gi, "[ip]").slice(0, 160)}`.trim());
+    }
+    return [...new Set(notes)].join(" / ");
+  } catch (err) { console.log("Confirmation email failed", String(err)); return "error " + String(err).slice(0, 80); }
 }
 
 async function subscribe(req, env, ctx) {
@@ -214,6 +222,11 @@ async function subscribe(req, env, ctx) {
       console.log("Brevo signup failed", r.status, t);
       let code = ""; try { code = JSON.parse(t).code || ""; } catch {}
       if (!env.SUBSCRIBERS) return json(req, { ok: false, error: `Brevo ${r.status} ${code}`.trim() }, 502);
+    } else if (/\+test\d*@/.test(email)) {
+      // the owner's own check (name+test@...): report what the email service answered
+      const mail = isNew ? await sendConfirmation(env, record) : `not sent: already on the list (${before ? before.status : "no answer"})`;
+      if (env.SUBSCRIBERS) await env.SUBSCRIBERS.put("sub:" + email, JSON.stringify(record));
+      return json(req, { ok: true, mail });
     } else if (isNew) {
       const job = sendConfirmation(env, record);
       if (ctx && ctx.waitUntil) ctx.waitUntil(job); else await job;
