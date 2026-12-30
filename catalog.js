@@ -38,7 +38,7 @@ export const PRODUCTS = [
   { id: "lux9",       section: "candles", name: "LUX Candle",        size: "9 oz",  price: 36.95, grams: 1100,  img: "media/shop-lux9.jpg", shown: "Amber Driftwood",
     desc: "Our everyday luxury — sleek vessel, crackling wood wick.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
   { id: "madison8",   section: "candles", name: "Madison Candle",    size: "8 oz",  price: 34.95, grams: 1100,  img: "media/shop-madison8.jpg", shown: "Winterscape",
-    desc: "A classic jar with a crackling wood wick. Lovely for gifting.", vessels: ["clear", "black", "frosted"], wax: true, multi: 5 },
+    desc: "A classic jar with a crackling wood wick. Lovely for gifting.", vessels: ["clear"], wax: true, multi: 5 },
   { id: "mini4",      section: "candles", name: "Mini Candle",       size: "4 oz",  price: 15.95, grams: 650,  img: "media/shop-mini4.jpg", shown: "Pumpkin Caramel",
     desc: "Small but mighty — a little ceremony, crackling wood wick and all.", vessels: ["clear", "black", "frosted"], wax: true, multi: 3 },
 
