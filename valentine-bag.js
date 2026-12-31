@@ -1,6 +1,6 @@
 /* The simpler Valentine's bag: pick, province, full total, pay. Prices come from catalog.js;
    the checkout server checks them again and the address entered there sets the final shipping and tax. */
-import { PRODUCTS, linePrice, shippingQuote} from "./catalog.js";
+import { PRODUCTS, linePrice, shippingQuote} from "./catalog.js?v=4";
 import { CONFIG } from "./cart.js";
 
 const FR = document.documentElement.lang === "fr", LANG = FR ? "fr" : "en";

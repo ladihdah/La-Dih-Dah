@@ -86,7 +86,7 @@ def land(L):
 </main>
 <footer>{L['foot']}<br>PO Box 353, STN Main, Rockland ON K4K 1K4<br><a href="mailto:info@la-dih-dah.com">info@la-dih-dah.com</a><br><a href="policies.html">{L['pol']}</a> · <a href="privacy.html">{L['priv']}</a></footer>
 <script type="module">
-import {{ PRODUCTS }} from "{r or './'}catalog.js";
+import {{ PRODUCTS }} from "{r or './'}catalog.js?v=4";
 // After the last order day (January 29, 2027, Eastern) stop promising Valentine's delivery
 const by = document.getElementById("by");
 if (Date.now() > Date.parse("2027-01-30T00:00:00-05:00")) by.textContent = by.dataset.late;
@@ -134,7 +134,7 @@ def bag(fr):
 <p class="err" id="ship-msg" role="alert"></p>
 <div id="checkout-form"></div>
 </main>
-<script type="module" src="{r}valentine-bag.js?v=3"></script>
+<script type="module" src="{r}valentine-bag.js?v=4"></script>
 </body>
 </html>
 '''
