@@ -5,7 +5,7 @@ EN = dict(lang='en', t='Sensual Amber for Valentine’s Day',
  a2='Two lit Sensual Amber candles, one black and one frosted, with rose petals on a copper tray',
  h1='This Valentine’s Day, make time.', sub='Sensual Amber, our 15 oz Signature candle in matte black.',
  p1='$49.95', u1='plus shipping and tax', b1='Get this candle',
- set='<b>Free shipping in Ontario:</b> add three packs of Sensual Amber wax melts for your warmer. $76.80 together.', bs='Get the candle and melts',
+ set='<b>With wax melts, $69.95:</b> the same candle and a six-cube pack of Sensual Amber melts for your warmer. Free shipping in Ontario, $6.90 to $23.90 elsewhere in Canada.', bs='Get the candle and melts',
  by='Order by January 29 to have it for Valentine’s Day. For British Columbia and the territories, order by January 20.',
  late='Orders placed now may arrive after Valentine’s Day.',
  h2='Sensual Amber', stay='Stay awhile.', notes='Dark plum and bergamot, white rose and orange blossom, then warm amber, vanilla and musk. Our warmest scent.',
@@ -21,7 +21,7 @@ FR = dict(lang='fr', t='Ambre sensuel pour la Saint-Valentin',
  a2='Deux bougies Ambre sensuel allumées, une noire et une givrée, avec des pétales de rose sur un plateau de cuivre',
  h1='À la Saint-Valentin, prenez le temps.', sub='Ambre sensuel, notre bougie Signature de 15 oz en noir mat.',
  p1='49,95 $', u1='livraison et taxes en sus', b1='Choisir cette bougie',
- set='<b>Livraison gratuite en Ontario :</b> ajoutez trois paquets de fondants Ambre sensuel pour votre brûleur. 76,80 $ le tout.', bs='Choisir la bougie et les fondants',
+ set='<b>Avec des fondants, 69,95 $ :</b> la même bougie et un paquet de six cubes Ambre sensuel pour votre brûleur. Livraison gratuite en Ontario, de 6,90 $ à 23,90 $ ailleurs au Canada.', bs='Choisir la bougie et les fondants',
  by='Commandez d’ici le 29 janvier pour la recevoir à temps pour la Saint-Valentin. Pour la Colombie-Britannique et les territoires, d’ici le 20 janvier.',
  late='Les commandes passées maintenant pourraient arriver après la Saint-Valentin.',
  h2='Ambre sensuel', stay='Restez un moment.', notes='Prune et bergamote, rose blanche et fleur d’oranger, puis ambre chaud, vanille et musc. Notre parfum le plus chaleureux.',
@@ -57,6 +57,8 @@ def land(L):
 <p class="cost"><strong>{L['p1']}</strong><span>{L['u1']}</span></p>
 <a class="go" href="valentine-bag.html?pick=signature">{L['b1']}</a>
 <p class="soft" id="by" data-late="{L['late']}">{L['by']}</p>
+<p>{L['set']}</p>
+<a class="go line" href="valentine-bag.html?pick=set15">{L['bs']}</a>
 </div>
 </section>
 <section class="paper"><div>
@@ -109,6 +111,7 @@ def bag(fr):
 <h1>{T('Your bag','Votre sac')}</h1>
 <fieldset class="picks" aria-label="{T('Choose your candles','Choisissez vos bougies')}">
 {pk('signature','valentine-signature.jpg','Signature',T('Sensual Amber, 15 oz, black','Ambre sensuel, 15 oz, noir'),T('$49.95','49,95 $'),' checked')}
+{pk('set15','shop-melt6.jpg',T('Signature and melts','Signature et fondants'),T('With a six-cube pack of Sensual Amber melts','Avec un paquet de six cubes Ambre sensuel'),T('$69.95','69,95 $'))}
 {pk('pair9','valentine-pair.jpg',T('The pair','Le duo'),T('Sensual Amber, two 9 oz','Ambre sensuel, deux de 9 oz'),T('$75','75 $'))}
 </fieldset>
 <div class="field"><label for="qty">{T('How many?','Combien?')}</label><select id="qty"></select></div>
@@ -131,7 +134,7 @@ def bag(fr):
 <p class="err" id="ship-msg" role="alert"></p>
 <div id="checkout-form"></div>
 </main>
-<script type="module" src="{r}valentine-bag.js?v=2"></script>
+<script type="module" src="{r}valentine-bag.js?v=3"></script>
 </body>
 </html>
 '''

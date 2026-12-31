@@ -80,10 +80,13 @@ async function createCheckout(req, env) {
   metadata.subtotal = subtotal.toFixed(2);
   const hasCandle = orderHasCandle(items);
   metadata.candle = hasCandle ? "1" : "0";
+  // one set on its own has its own shipping prices (see "ship" in catalog.js)
+  const shipId = items.length === 1 && Number(items[0].qty) === 1 && linePrice(items[0]).product.ship ? items[0].id : null;
+  if (shipId) metadata.ship_id = shipId;
 
   // If the bag already asked for the province, start with that province's real shipping price
   // instead of the highest one. The address entered at checkout still sets the final price.
-  const q = typeof body.province === "string" ? shippingQuote(body.province.toUpperCase(), grams, subtotal, hasCandle, lang) : null;
+  const q = typeof body.province === "string" ? shippingQuote(body.province.toUpperCase(), grams, subtotal, hasCandle, lang, shipId) : null;
   if (q?.error) return json(req, { error: q.error }, 400);
 
   const session = await stripe(env, "POST", "checkout/sessions", {
@@ -114,7 +117,7 @@ async function updateShipping(req, env) {
   const lang = session.metadata.lang === "fr" ? "fr" : "en";
   const addr = shipping_details?.address || {};
   if (addr.country !== "CA") return json(req, { type: "error", message: lang === "fr" ? "Nous livrons au Canada seulement pour le moment." : "We currently ship within Canada only." });
-  const q = shippingQuote(String(addr.state || "").toUpperCase(), Number(session.metadata.grams), Number(session.metadata.subtotal), session.metadata.candle !== "0", lang);
+  const q = shippingQuote(String(addr.state || "").toUpperCase(), Number(session.metadata.grams), Number(session.metadata.subtotal), session.metadata.candle !== "0", lang, session.metadata.ship_id || null);
   if (q.error) return json(req, { type: "error", message: q.error });
   await stripe(env, "POST", "checkout/sessions/" + checkout_session_id, {
     shipping_options: [rate(q.label, q.amount, q.min, q.max), ...(q.express ? [rate(q.express.label, q.express.amount, q.express.min, q.express.max)] : [])]

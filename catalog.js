@@ -52,6 +52,12 @@ export const PRODUCTS = [
     desc: "15 oz wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · white crystal stick · dried flowers chosen by Lenka · presentation box in white or rose gold. (Ritual matches are included at our markets only — carriers can't ship matches.)",
     vessels: ["black", "frosted"], wax: true, multi: null, box: ["white", "rosegold"] },
 
+  // Valentine's 2027 set (Lenka's OK, Dec 31 2026): one Signature + one 6-cube melts. $69.95 with free shipping in Ontario;
+  // elsewhere the total equals $58.90 + regular shipping, so "ship" is the regular rate minus the $11.05 already in the price.
+  { id: "set15",    section: "valentine", page: "valentine.html", name: "Signature Candle and Wax Melts", size: "15 oz + 6 cubes", price: 69.95, grams: 1710, img: "media/shop-melt6.jpg",
+    desc: "Our 15 oz Signature candle in Sensual Amber with one six-cube pack of Sensual Amber wax melts.",
+    detail: "1 Signature 15 oz, black vessel, white wax + 1 pack of 6 wax melt cubes", scents: ["amber"], vessels: null, wax: false, multi: null,
+    ship: { ON: 0, QC: 6.90, ATL: 6.90, PRA: 9.90, BC: 12.90, NOR: 23.90 } },
   // Valentine's 2027 pair: sold only from valentine.html (section "valentine" is not shown in the shop).
   // 50 pairs planned. When they're gone, set soldOut: true — the page and checkout both stop selling it.
   { id: "pair9",    section: "valentine", page: "valentine.html", name: "Valentine's Pair", size: "2 x 9 oz", price: 75, grams: 2200, img: "media/valentine-pair.jpg",
@@ -95,6 +101,8 @@ export const FR = {
       desc: "Bougie Apothicaire à mèche de bois de 13 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · bâton de cristal blanc · fleurs séchées choisies par Lenka · coffret de présentation blanc ou or rose. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
     ritual15:   { name: "Le grand coffret rituel de luxe", shownLabel: "Illustré dans le coffret-cadeau blanc",
       desc: "Bougie à mèche de bois de 15 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · bâton de cristal blanc · fleurs séchées choisies par Lenka · coffret de présentation blanc ou or rose. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
+    set15:   { name: "Bougie Signature et fondants", size: "15 oz + 6 cubes", desc: "Notre bougie Signature de 15 oz en Ambre sensuel avec un paquet de six cubes de fondants Ambre sensuel.",
+      detail: "1 Signature de 15 oz, contenant noir, cire blanche + 1 paquet de 6 cubes de fondants" },
     pair9:   { name: "Duo de la Saint-Valentin", size: "2 x 9 oz", desc: "Deux bougies Ambre sensuel de 9 oz à mèche de bois crépitante : une noire avec cire blanche, une givrée avec cire violette.",
       detail: "1 contenant noir avec cire blanche + 1 contenant givré avec cire violette" },
     tea3:    { name: "Lampions", size: "Paquet de 3", desc: "Trois lampions coulés à la main dans une boîte-cadeau transparente." },
@@ -206,7 +214,8 @@ export function regionFor(province) {
 }
 
 /* Returns { amount, label, min, max } in dollars, or { error } */
-export function shippingQuote(province, totalGrams, subtotal, hasCandle = true, lang = "en") {
+// shipId: a product with its own shipping prices (ship: {...}), used when it is the only thing in the order
+export function shippingQuote(province, totalGrams, subtotal, hasCandle = true, lang = "en", shipId = null) {
   const fr = lang === "fr";
   if (SHIPPING.blocked[province]) return { error: SHIPPING.blocked[province][fr ? "fr" : "en"] };
   const region = regionFor(province);
@@ -220,7 +229,9 @@ export function shippingQuote(province, totalGrams, subtotal, hasCandle = true, 
   const fast = SHIPPING.express[region] ? { amount: SHIPPING.express[region], label: fr ? SHIPPING.expressLabel_fr : SHIPPING.expressLabel,
     min: SHIPPING.expressDays[region][0], max: SHIPPING.expressDays[region][1] } : null;
   const std = label + (fr ? " · Postes Canada" : " · Canada Post");
-  if (free && subtotal >= free) return { amount: 0, label: (fr ? "Livraison gratuite · " : "Free shipping · ") + std, min, max, express: fast };
+  const own = shipId && PRODUCTS.find(p => p.id === shipId)?.ship?.[region];
+  if (own > 0) return { amount: own, label: std, min, max, express: fast };
+  if (own === 0 || (free && subtotal >= free)) return { amount: 0, label: (fr ? "Livraison gratuite · " : "Free shipping · ") + std, min, max, express: fast };
   const r = SHIPPING.flat[hasCandle ? "candle" : "small"];
   return { amount: r[region], label: std, min, max, express: fast };
 }

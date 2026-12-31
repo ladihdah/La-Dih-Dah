@@ -18,10 +18,10 @@ const T = FR ? {
 const SIG = { id: "signature", scent: "amber", vessel: "black", wax: "white" };
 const ITEMS = {
   signature: [{ ...SIG, n: 1 }],
-  set: [{ ...SIG, n: 1 }, { id: "melt6", scent: "amber", n: 3 }],
+  set15: [{ id: "set15", scent: "amber", n: 1 }],
   pair9: [{ id: "pair9", scent: "amber", n: 1 }]
 };
-const MAX = { signature: 4, set: 3, pair9: 2 };   // what fits in one parcel
+const MAX = { signature: 4, set15: 1, pair9: 2 };   // what fits in one parcel
 const TAX = { ON: .13, NS: .14, NB: .15, NL: .15, PE: .15 };   // everywhere else 5% GST
 
 const picked = () => document.querySelector("input[name=pick]:checked").value;
@@ -31,12 +31,13 @@ function fillQty() {
   const keep = Math.min(Number($("qty").value) || 1, MAX[picked()]);
   $("qty").innerHTML = Array.from({ length: MAX[picked()] }, (_, i) => `<option>${i + 1}</option>`).join("");
   $("qty").value = keep;
+  $("qty").parentElement.hidden = MAX[picked()] === 1;
 }
 function render() {
   let sub = 0, grams = 0;
   for (const it of items()) { const lp = linePrice(it); sub += lp.unit * lp.qty; grams += lp.product.grams * lp.qty; }
   sub = Math.round(sub * 100) / 100;
-  const q = shippingQuote($("prov").value, grams, sub, true, LANG);
+  const q = shippingQuote($("prov").value, grams, sub, true, LANG, picked() === "set15" ? "set15" : null);
   const tax = Math.round((sub + q.amount) * (TAX[$("prov").value] || .05) * 100) / 100;
   $("s-price").textContent = money(sub);
   $("s-ship").textContent = q.amount ? money(q.amount) : T.free;
