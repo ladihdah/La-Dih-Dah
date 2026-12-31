@@ -4,7 +4,7 @@ EN = dict(lang='en', t='Sensual Amber for Valentine’s Day',
  a1='A lit Sensual Amber candle in black glass beside a red rose and a glass of wine',
  a2='Two lit Sensual Amber candles, one black and one frosted, with rose petals on a copper tray',
  h1='This Valentine’s Day, make time.', sub='Sensual Amber, our 15 oz Signature candle in matte black.',
- p1='$49.95', u1='plus shipping and tax', b1='Get this candle',
+ p1='$49.95', u1='plus shipping and tax', b1='Get this candle', gift='With every order, a thank-you gift from Lenka: two hand-poured tealights.',
  set='<b>With wax melts, $69.95:</b> the same candle and a six-cube pack of Sensual Amber melts for your warmer. Free shipping in Ontario, $6.90 to $23.90 elsewhere in Canada.', bs='Get the candle and melts',
  by='Order by January 29 to have it for Valentine’s Day. For British Columbia and the territories, order by January 20.',
  late='Orders placed now may arrive after Valentine’s Day.',
@@ -20,7 +20,7 @@ FR = dict(lang='fr', t='Ambre sensuel pour la Saint-Valentin',
  a1='Une bougie Ambre sensuel allumée dans un verre noir, près d’une rose rouge et d’un verre de vin',
  a2='Deux bougies Ambre sensuel allumées, une noire et une givrée, avec des pétales de rose sur un plateau de cuivre',
  h1='À la Saint-Valentin, prenez le temps.', sub='Ambre sensuel, notre bougie Signature de 15 oz en noir mat.',
- p1='49,95 $', u1='livraison et taxes en sus', b1='Choisir cette bougie',
+ p1='49,95 $', u1='livraison et taxes en sus', b1='Choisir cette bougie', gift='Avec chaque commande, un petit merci de Lenka : deux lampions coulés à la main.',
  set='<b>Avec des fondants, 69,95 $ :</b> la même bougie et un paquet de six cubes Ambre sensuel pour votre brûleur. Livraison gratuite en Ontario, de 6,90 $ à 23,90 $ ailleurs au Canada.', bs='Choisir la bougie et les fondants',
  by='Commandez d’ici le 29 janvier pour la recevoir à temps pour la Saint-Valentin. Pour la Colombie-Britannique et les territoires, d’ici le 20 janvier.',
  late='Les commandes passées maintenant pourraient arriver après la Saint-Valentin.',
@@ -39,13 +39,13 @@ HEAD = lambda lang, t, r, x: f'''<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{t} | La-Dih-Dah</title>
-<link rel="stylesheet" href="{r}valentine.css">
+<link rel="stylesheet" href="{r}valentine.css?v=5">
 {x}
 </head>
 '''
 def land(L):
     r = '../' if L['lang'] == 'fr' else ''
-    L = {k: nb(v) if k in ('sub','p1','set','pair','p2','ship') else v for k, v in L.items()}
+    L = {k: nb(v) if k in ('sub','p1','set','pair','p2','ship','gift') else v for k, v in L.items()}
     return HEAD(L['lang'], L['t'], r, f'<link rel="preload" as="image" href="{r}media/valentine-signature.jpg">') + f'''<body>
 <header class="top"><a class="brand" href="index.html">La-Dih-Dah</a>{L['sw']}</header>
 <main>
@@ -55,6 +55,7 @@ def land(L):
 <h1>{L['h1']}</h1>
 <p class="lead">{L['sub']}</p>
 <p class="cost"><strong>{L['p1']}</strong><span>{L['u1']}</span></p>
+<p class="gift">{L['gift']}</p>
 <a class="go" href="valentine-bag.html?pick=signature">{L['b1']}</a>
 <p class="soft" id="by" data-late="{L['late']}">{L['by']}</p>
 <p>{L['set']}</p>
@@ -114,6 +115,7 @@ def bag(fr):
 {pk('set15','shop-melt6.jpg',T('Signature and melts','Signature et fondants'),T('With a six-cube pack of Sensual Amber melts','Avec un paquet de six cubes Ambre sensuel'),T('$69.95','69,95 $'))}
 {pk('pair9','valentine-pair.jpg',T('The pair','Le duo'),T('Sensual Amber, two 9 oz','Ambre sensuel, deux de 9 oz'),T('$75','75 $'))}
 </fieldset>
+<p class="gift">{T('Your thank-you gift from Lenka: two hand-poured tealights, included.','Votre petit merci de Lenka&nbsp;: deux lampions coulés à la main, inclus.')}</p>
 <div class="field"><label for="qty">{T('How many?','Combien?')}</label><select id="qty"></select></div>
 <div class="field"><label for="prov">{T('Where is it going?','Où faut-il la livrer?')}</label>
 <select id="prov">
