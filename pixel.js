@@ -4,7 +4,7 @@
      checkout started, purchase and its amount. Never names, emails, addresses or phone numbers.
    - Paste the number from Meta Events Manager below. While it is empty, this file does nothing. */
 (() => {
-  const PIXEL_ID = "";
+  const PIXEL_ID = "1388749316637033";
   const KEY = "ldd_ads_choice_v1";
   const FR = (document.documentElement.lang || "").startsWith("fr");
   window.lddTrack = () => {};
