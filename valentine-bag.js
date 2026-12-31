@@ -91,7 +91,7 @@ async function pay() {
   } catch (e) {
     console.error(e);
     $("payment").hidden = true; $("bag").hidden = false;
-    btn.disabled = false; btn.textContent = T.pay; $("err").textContent = T.fail;
+    btn.disabled = false; btn.textContent = T.pay; $("err").textContent = T.fail + " (" + String(e.message || e).slice(0, 160) + ")";
   }
 }
 
