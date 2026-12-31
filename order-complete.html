@@ -102,6 +102,7 @@
   });
 </script>
 <script src="site.js"></script>
+<script src="pixel.js"></script>
 <script type="module">
 import { CONFIG, clearCart } from "./cart.js";
 const id = new URLSearchParams(location.search).get("session_id");
@@ -113,6 +114,8 @@ const esc = s => String(s).replace(/[<>&"]/g, "");
     const s = await r.json();
     if (s.status === "complete") {
       clearCart();
+      // Tell Facebook about the sale (amount only), once, and only if the visitor said yes
+      try { if (!localStorage.getItem("ldd_sent_" + id)) { window.lddTrack?.("Purchase", { value: s.value, currency: "CAD" }, id); localStorage.setItem("ldd_sent_" + id, "1"); } } catch {}
       msg.innerHTML = `Your order is in${s.email ? ` and a receipt is on its way to <strong>${esc(s.email)}</strong>` : ""}. Every piece is hand-poured with care — poured-to-order colours may take up to 7 days before they ship. From my table to yours, thank you.<br><br><em style="font-family:var(--serif);color:var(--gold);font-size:1.3rem;">— Lenka</em>`;
     } else {
       document.getElementById("done-title").textContent = "Almost there";

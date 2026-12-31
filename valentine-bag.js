@@ -63,6 +63,7 @@ async function pay() {
     });
     // Wallet buttons skip the address-based shipping step, so they're turned off.
     const form = checkout.createForm({ layout: "expanded", expressCheckout: { paymentMethods: { applePay: "never", googlePay: "never" } } });
+    window.lddTrack?.("InitiateCheckout", { value: items().reduce((n, it) => { const l = linePrice(it); return n + l.unit * l.qty; }, 0), currency: "CAD" });
     $("bag").hidden = true; $("payment").hidden = false;
     form.mount("#checkout-form"); window.scrollTo(0, 0);
     const loaded = await checkout.loadActions();

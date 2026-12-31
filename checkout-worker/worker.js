@@ -259,7 +259,7 @@ async function status(req, env) {
   const id = new URL(req.url).searchParams.get("session_id") || "";
   if (!/^cs_[A-Za-z0-9_]+$/.test(id)) return json(req, { status: "unknown" }, 400);
   const s = await stripe(env, "GET", "checkout/sessions/" + id);
-  return json(req, { status: s.status, email: s.customer_details?.email || null });
+  return json(req, { status: s.status, email: s.customer_details?.email || null, value: (s.amount_subtotal || 0) / 100 });
 }
 
 export default {
