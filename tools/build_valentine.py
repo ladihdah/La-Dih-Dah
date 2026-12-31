@@ -131,7 +131,7 @@ def bag(fr):
 <p class="err" id="ship-msg" role="alert"></p>
 <div id="checkout-form"></div>
 </main>
-<script type="module" src="{r}valentine-bag.js"></script>
+<script type="module" src="{r}valentine-bag.js?v=2"></script>
 </body>
 </html>
 '''
