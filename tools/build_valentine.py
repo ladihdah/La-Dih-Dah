@@ -57,8 +57,6 @@ def land(L):
 <p class="cost"><strong>{L['p1']}</strong><span>{L['u1']}</span></p>
 <a class="go" href="valentine-bag.html?pick=signature">{L['b1']}</a>
 <p class="soft" id="by" data-late="{L['late']}">{L['by']}</p>
-<p>{L['set']}</p>
-<a class="go line" href="valentine-bag.html?pick=set">{L['bs']}</a>
 </div>
 </section>
 <section class="paper"><div>
@@ -111,7 +109,6 @@ def bag(fr):
 <h1>{T('Your bag','Votre sac')}</h1>
 <fieldset class="picks" aria-label="{T('Choose your candles','Choisissez vos bougies')}">
 {pk('signature','valentine-signature.jpg','Signature',T('Sensual Amber, 15 oz, black','Ambre sensuel, 15 oz, noir'),T('$49.95','49,95 $'),' checked')}
-{pk('set','shop-melt6.jpg',T('Signature and melts','Signature et fondants'),T('With three packs of Sensual Amber wax melts','Avec trois paquets de fondants Ambre sensuel'),T('$76.80','76,80 $'))}
 {pk('pair9','valentine-pair.jpg',T('The pair','Le duo'),T('Sensual Amber, two 9 oz','Ambre sensuel, deux de 9 oz'),T('$75','75 $'))}
 </fieldset>
 <div class="field"><label for="qty">{T('How many?','Combien?')}</label><select id="qty"></select></div>
