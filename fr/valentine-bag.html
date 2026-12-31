@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Votre sac | La-Dih-Dah</title>
+<link rel="stylesheet" href="../valentine.css">
+<script src="https://js.stripe.com/endive/stripe.js"></script>
+<!-- seo -->
+<meta name="description" content="Votre sac de la Saint-Valentin.">
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="en-CA" href="https://la-dih-dah.com/valentine-bag.html">
+<link rel="alternate" hreflang="fr-CA" href="https://la-dih-dah.com/fr/valentine-bag.html">
+<link rel="alternate" hreflang="x-default" href="https://la-dih-dah.com/valentine-bag.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La-Dih-Dah">
+<meta property="og:title" content="Votre sac | La-Dih-Dah">
+<meta property="og:description" content="Votre sac de la Saint-Valentin.">
+<meta property="og:url" content="https://la-dih-dah.com/fr/valentine-bag.html">
+<meta property="og:image" content="https://la-dih-dah.com/media/valentine-signature.jpg">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Store","@id":"https://la-dih-dah.com/#business","name":"La-Dih-Dah","url":"https://la-dih-dah.com/","logo":"https://la-dih-dah.com/logo-moon.png","image":"https://la-dih-dah.com/media/collection-banner.jpg","email":"info@la-dih-dah.com","slogan":"De ma table à la vôtre.","description":"Petite entreprise artisanale de bougies coulées à la main en Ontario : cire de coco, mèches de bois crépitantes, petits lots.","founder":{"@type":"Person","name":"Lenka"},"address":{"@type":"PostalAddress","postOfficeBoxNumber":"353","streetAddress":"PO Box 353, STN Main","addressLocality":"Rockland","addressRegion":"ON","postalCode":"K4K 1K4","addressCountry":"CA"},"areaServed":{"@type":"Country","name":"Canada"},"currenciesAccepted":"CAD","knowsLanguage":["en","fr"]},{"@type":"WebSite","@id":"https://la-dih-dah.com/#website","name":"La-Dih-Dah","url":"https://la-dih-dah.com/","inLanguage":["en-CA","fr-CA"],"publisher":{"@id":"https://la-dih-dah.com/#business"}}]}</script>
+<!-- /seo -->
+</head>
+<body class="bag">
+<main class="bagbox" id="bag">
+<div><a class="back" href="valentine.html">Retour</a></div>
+<h1>Votre sac</h1>
+<fieldset class="picks" aria-label="Choisissez vos bougies">
+<label class="pick"><input type="radio" name="pick" value="signature" checked><img src="../media/valentine-signature.jpg" alt=""><span class="t"><b>Signature</b><small>Ambre sensuel, 15&nbsp;oz, noir</small></span><span class="p">49,95&nbsp;$</span></label>
+<label class="pick"><input type="radio" name="pick" value="set"><img src="../media/shop-melt6.jpg" alt=""><span class="t"><b>Signature et fondants</b><small>Avec trois paquets de fondants Ambre sensuel</small></span><span class="p">76,80&nbsp;$</span></label>
+<label class="pick"><input type="radio" name="pick" value="pair9"><img src="../media/valentine-pair.jpg" alt=""><span class="t"><b>Le duo</b><small>Ambre sensuel, deux de 9&nbsp;oz</small></span><span class="p">75&nbsp;$</span></label>
+</fieldset>
+<div class="field"><label for="qty">Combien?</label><select id="qty"></select></div>
+<div class="field"><label for="prov">Où faut-il la livrer?</label>
+<select id="prov">
+<option value="ON">Ontario</option>
+<option value="BC">Colombie-Britannique</option>
+<option value="AB">Alberta</option>
+<option value="SK">Saskatchewan</option>
+<option value="MB">Manitoba</option>
+<option value="NB">Nouveau-Brunswick</option>
+<option value="NS">Nouvelle-Écosse</option>
+<option value="PE">Île-du-Prince-Édouard</option>
+<option value="NL">Terre-Neuve-et-Labrador</option>
+<option value="YT">Yukon</option>
+<option value="NT">Territoires du Nord-Ouest</option>
+<option value="NU">Nunavut</option>
+</select><small>Le Québec arrive bientôt.</small></div>
+<div class="sums" aria-live="polite">
+<span>Produits</span><span id="s-price"></span>
+<span>Livraison</span><span id="s-ship"></span>
+<span>TPS/TVH</span><span id="s-tax"></span>
+<span class="tot">Total</span><span class="tot" id="s-total"></span>
+</div>
+<label class="agree"><input type="checkbox" id="agree"><span>J’accepte les <a href="policies.html" target="_blank">politiques</a> et la <a href="privacy.html" target="_blank">politique de confidentialité</a>. Les ventes sont finales, sauf pour les articles endommagés ou défectueux.</span></label>
+<p class="err" id="err" role="alert"></p>
+<button class="go dark" id="pay" type="button">Passer au paiement sécurisé</button>
+</main>
+<main class="bagbox" id="payment" hidden>
+<div><a class="back" href="#" id="unpay">Retour au sac</a></div>
+<p class="err" id="ship-msg" role="alert"></p>
+<div id="checkout-form"></div>
+</main>
+<script type="module" src="../valentine-bag.js"></script>
+</body>
+</html>

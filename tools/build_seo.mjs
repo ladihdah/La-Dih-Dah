@@ -46,6 +46,11 @@ const PAGES = [
    "How La-Dih-Dah collects, uses and protects your personal information.",
    "Comment La-Dih-Dah recueille, utilise et protège vos renseignements personnels.",
    "media/collection-banner.jpg"],
+  ["valentine.html", true,
+   "Sensual Amber for Valentine's Day: our 15 oz Signature candle in matte black, or a pair of 9 oz candles to share. Hand-poured in Rockland, Ontario.",
+   "Ambre sensuel pour la Saint-Valentin : notre bougie Signature de 15 oz en noir mat, ou un duo de bougies de 9 oz à partager. Coulées à la main à Rockland, en Ontario.",
+   "media/valentine-signature.jpg"],
+  ["valentine-bag.html", false, "Your Valentine's bag.", "Votre sac de la Saint-Valentin.", "media/valentine-signature.jpg"],
   ["cart.html", false, "Your La-Dih-Dah shopping bag.", "Votre sac La-Dih-Dah.", "media/collection-banner.jpg"],
   ["order-complete.html", false, "Thank you for your order.", "Merci pour votre commande.", "media/collection-banner.jpg"],
 ];
@@ -81,11 +86,11 @@ function productsLd(lang) {
     description: w.desc(p.id),
     image: p.img ? SITE + "/" + p.img : undefined,
     brand: { "@type": "Brand", name: "La-Dih-Dah" },
-    category: p.id.startsWith("melt") ? "Wax melts" : p.id.startsWith("tea") ? "Tealights" : "Candles",
+    category: p.section !== "small" ? "Candles" : p.id.startsWith("melt") ? "Wax melts" : p.id.startsWith("tea") ? "Tealights" : "Candles",
     offers: {
       "@type": "Offer", price: p.price.toFixed(2), priceCurrency: "CAD",
       availability: "https://schema.org/InStock",
-      url: url(lang, "shop.html"),
+      url: url(lang, p.page || "shop.html"),
       seller: { "@id": SITE + "/#business" }
     }
   }));
@@ -154,6 +159,8 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `# La-Dih-Dah welcomes search en
 User-agent: *
 Allow: /
 Disallow: /cart.html
+Disallow: /valentine-bag.html
+Disallow: /fr/valentine-bag.html
 Disallow: /order-complete.html
 Disallow: /fr/cart.html
 Disallow: /fr/order-complete.html
@@ -206,6 +213,7 @@ ${prods}
 
 ## Pages
 - [Shop](${SITE}/shop.html)
+- [Valentine's Day](${SITE}/valentine.html)
 - [Scents](${SITE}/scents.html)
 - [Our Story](${SITE}/story.html)
 - [Candle care & contact](${SITE}/care-contact.html)

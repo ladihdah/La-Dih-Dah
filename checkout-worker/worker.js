@@ -81,6 +81,11 @@ async function createCheckout(req, env) {
   const hasCandle = orderHasCandle(items);
   metadata.candle = hasCandle ? "1" : "0";
 
+  // If the bag already asked for the province, start with that province's real shipping price
+  // instead of the highest one. The address entered at checkout still sets the final price.
+  const q = typeof body.province === "string" ? shippingQuote(body.province.toUpperCase(), grams, subtotal, hasCandle, lang) : null;
+  if (q?.error) return json(req, { error: q.error }, 400);
+
   const session = await stripe(env, "POST", "checkout/sessions", {
     mode: "payment",
     ui_mode: "form",
@@ -92,7 +97,8 @@ async function createCheckout(req, env) {
     shipping_address_collection: { allowed_countries: ["CA"] },
     // Placeholder until the address is entered: the highest rate for this weight,
     // so an order can never slip through with shipping undercharged.
-    shipping_options: [rate(fr ? "Livraison — entrez votre adresse pour la mettre à jour" : "Shipping — enter your address to update", maxShipping(grams, subtotal, hasCandle))],
+    shipping_options: [q ? rate(q.label, q.amount, q.min, q.max)
+      : rate(fr ? "Livraison — entrez votre adresse pour la mettre à jour" : "Shipping — enter your address to update", maxShipping(grams, subtotal, hasCandle))],
     ...(fr ? { locale: "fr-CA" } : {}),
     phone_number_collection: { enabled: true },
     return_url: `${SITE}/${fr ? "fr/" : ""}order-complete.html?session_id={CHECKOUT_SESSION_ID}`

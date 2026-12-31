@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensual Amber for Valentine’s Day | La-Dih-Dah</title>
+<link rel="stylesheet" href="valentine.css">
+<link rel="preload" as="image" href="media/valentine-signature.jpg">
+<!-- seo -->
+<meta name="description" content="Sensual Amber for Valentine's Day: our 15 oz Signature candle in matte black, or a pair of 9 oz candles to share. Hand-poured in Rockland, Ontario.">
+<link rel="canonical" href="https://la-dih-dah.com/valentine.html">
+<link rel="alternate" hreflang="en-CA" href="https://la-dih-dah.com/valentine.html">
+<link rel="alternate" hreflang="fr-CA" href="https://la-dih-dah.com/fr/valentine.html">
+<link rel="alternate" hreflang="x-default" href="https://la-dih-dah.com/valentine.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La-Dih-Dah">
+<meta property="og:title" content="Sensual Amber for Valentine’s Day | La-Dih-Dah">
+<meta property="og:description" content="Sensual Amber for Valentine's Day: our 15 oz Signature candle in matte black, or a pair of 9 oz candles to share. Hand-poured in Rockland, Ontario.">
+<meta property="og:url" content="https://la-dih-dah.com/valentine.html">
+<meta property="og:image" content="https://la-dih-dah.com/media/valentine-signature.jpg">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Store","@id":"https://la-dih-dah.com/#business","name":"La-Dih-Dah","url":"https://la-dih-dah.com/","logo":"https://la-dih-dah.com/logo-moon.png","image":"https://la-dih-dah.com/media/collection-banner.jpg","email":"info@la-dih-dah.com","slogan":"From my table to yours.","description":"Small artisan business hand-pouring coconut wax candles with crackling wood wicks in small batches in Ontario, Canada.","founder":{"@type":"Person","name":"Lenka"},"address":{"@type":"PostalAddress","postOfficeBoxNumber":"353","streetAddress":"PO Box 353, STN Main","addressLocality":"Rockland","addressRegion":"ON","postalCode":"K4K 1K4","addressCountry":"CA"},"areaServed":{"@type":"Country","name":"Canada"},"currenciesAccepted":"CAD","knowsLanguage":["en","fr"]},{"@type":"WebSite","@id":"https://la-dih-dah.com/#website","name":"La-Dih-Dah","url":"https://la-dih-dah.com/","inLanguage":["en-CA","fr-CA"],"publisher":{"@id":"https://la-dih-dah.com/#business"}}]}</script>
+<!-- /seo -->
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">La-Dih-Dah</a><a href="fr/valentine.html" lang="fr" hreflang="fr">Français</a></header>
+<main>
+<section class="split">
+<img src="media/valentine-signature.jpg" style="aspect-ratio:1080/900" alt="A lit Sensual Amber candle in black glass beside a red rose and a glass of wine">
+<div>
+<h1>This Valentine’s Day, make time.</h1>
+<p class="lead">Sensual Amber, our 15&nbsp;oz Signature candle in matte black.</p>
+<p class="cost"><strong>$49.95</strong><span>plus shipping and tax</span></p>
+<a class="go" href="valentine-bag.html?pick=signature">Get this candle</a>
+<p class="soft" id="by" data-late="Orders placed now may arrive after Valentine’s Day.">Order by January 29 to have it for Valentine’s Day. For British Columbia and the territories, order by January 20.</p>
+<p><b>Free shipping in Ontario:</b> add three packs of Sensual Amber wax melts for your warmer.&nbsp;$76.80 together.</p>
+<a class="go line" href="valentine-bag.html?pick=set">Get the candle and melts</a>
+</div>
+</section>
+<section class="paper"><div>
+<h2>Sensual Amber</h2>
+<p class="stay">Stay awhile.</p>
+<p>Dark plum and bergamot, white rose and orange blossom, then warm amber, vanilla and musk. Our warmest scent.</p>
+<p>A crackling wood wick and a coconut wax blend.</p>
+</div></section>
+<section class="split">
+<img src="media/valentine-pair.jpg" style="aspect-ratio:8/6" loading="lazy" alt="Two lit Sensual Amber candles, one black and one frosted, with rose petals on a copper tray">
+<div>
+<h2>Or give the pair</h2>
+<p>Two 9&nbsp;oz Sensual Amber candles, one black and one frosted. Keep one and give one, then light them at the same time, wherever you both are.</p>
+<p class="cost"><strong>$75</strong><span>free shipping in Ontario</span></p>
+<a class="go" id="pair-btn" href="valentine-bag.html?pick=pair9">Get the pair</a>
+<p class="soft" id="pair-note" data-sold="All 50 pairs are sold.">We’re pouring 50 pairs for Valentine’s Day.</p>
+</div>
+</section>
+<section class="paper"><div>
+<h2>From my table to yours</h2>
+<p>Lenka pours every candle by hand in Rockland, Ontario, so the colour varies a little from the photo.</p>
+<p>Shipping for one candle is&nbsp;$13.95 in Ontario and&nbsp;$17.95 to&nbsp;$34.95 elsewhere in Canada, always tracked.</p>
+<p><a href="shop.html">See every scent and size</a></p>
+</div></section>
+</main>
+<footer>We ship across Canada. Quebec is coming soon.<br>PO Box 353, STN Main, Rockland ON K4K 1K4<br><a href="mailto:info@la-dih-dah.com">info@la-dih-dah.com</a><br><a href="policies.html">Shipping and policies</a> · <a href="privacy.html">Privacy</a></footer>
+<script type="module">
+import { PRODUCTS } from "./catalog.js";
+// After the last order day (January 29, 2027, Eastern) stop promising Valentine's delivery
+const by = document.getElementById("by");
+if (Date.now() > Date.parse("2027-01-30T00:00:00-05:00")) by.textContent = by.dataset.late;
+if (PRODUCTS.find(p => p.id === "pair9").soldOut) {
+  document.getElementById("pair-btn").remove();
+  const n = document.getElementById("pair-note"); n.textContent = n.dataset.sold;
+}
+</script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 User-agent: *
 Allow: /
 Disallow: /cart.html
+Disallow: /valentine-bag.html
+Disallow: /fr/valentine-bag.html
 Disallow: /order-complete.html
 Disallow: /fr/cart.html
 Disallow: /fr/order-complete.html

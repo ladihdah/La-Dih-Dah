@@ -52,6 +52,12 @@ export const PRODUCTS = [
     desc: "15 oz wood-wick candle · 2 glass tealight holders · 2 tealights · white sage smudge stick · palo santo · white crystal stick · dried flowers chosen by Lenka · presentation box in white or rose gold. (Ritual matches are included at our markets only — carriers can't ship matches.)",
     vessels: ["black", "frosted"], wax: true, multi: null, box: ["white", "rosegold"] },
 
+  // Valentine's 2027 pair: sold only from valentine.html (section "valentine" is not shown in the shop).
+  // 50 pairs planned. When they're gone, set soldOut: true — the page and checkout both stop selling it.
+  { id: "pair9",    section: "valentine", page: "valentine.html", name: "Valentine's Pair", size: "2 x 9 oz", price: 75, grams: 2200, img: "media/valentine-pair.jpg",
+    desc: "Two 9 oz Sensual Amber candles with crackling wood wicks: one black with white wax, one frosted with purple wax.",
+    detail: "1 black vessel with white wax + 1 frosted vessel with purple wax", scents: ["amber"], vessels: null, wax: false, multi: null, soldOut: false },
+
   { id: "tea3",    section: "small", name: "Tealights", size: "3-pack", price: 5.95,  grams: 160, img: "media/shop-tea3.jpg",
     desc: "Three hand-poured tealights in a clear gift box.", vessels: null, wax: false, multi: null },
   { id: "tea6",    section: "small", name: "Tealights", size: "6-pack", price: 10.95, grams: 160, img: "media/shop-tea6.jpg",
@@ -89,6 +95,8 @@ export const FR = {
       desc: "Bougie Apothicaire à mèche de bois de 13 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · bâton de cristal blanc · fleurs séchées choisies par Lenka · coffret de présentation blanc ou or rose. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
     ritual15:   { name: "Le grand coffret rituel de luxe", shownLabel: "Illustré dans le coffret-cadeau blanc",
       desc: "Bougie à mèche de bois de 15 oz · 2 bougeoirs en verre pour lampions · 2 lampions · bâton de sauge blanche · palo santo · bâton de cristal blanc · fleurs séchées choisies par Lenka · coffret de présentation blanc ou or rose. (Les allumettes rituelles sont incluses dans nos marchés seulement — les transporteurs ne peuvent pas expédier d'allumettes.)" },
+    pair9:   { name: "Duo de la Saint-Valentin", size: "2 x 9 oz", desc: "Deux bougies Ambre sensuel de 9 oz à mèche de bois crépitante : une noire avec cire blanche, une givrée avec cire violette.",
+      detail: "1 contenant noir avec cire blanche + 1 contenant givré avec cire violette" },
     tea3:    { name: "Lampions", size: "Paquet de 3", desc: "Trois lampions coulés à la main dans une boîte-cadeau transparente." },
     tea6:    { name: "Lampions", size: "Paquet de 6", desc: "Six lampions coulés à la main dans une boîte kraft à fenêtre." },
     melt6:   { name: "Fondants parfumés", size: "6 cubes", desc: "Coquille de six cubes. Déposez-en un dans votre brûleur — aucune flamme nécessaire." },
@@ -111,6 +119,7 @@ export function words(lang) {
     name:  id => (fr && FR.products[id]?.name) || P(id)?.name,
     size:  id => (fr && FR.products[id]?.size) || P(id)?.size,
     desc:  id => (fr && FR.products[id]?.desc) || P(id)?.desc,
+    detail: id => (fr && FR.products[id]?.detail) || P(id)?.detail,
     shown: id => { const p = P(id), f = fr && FR.products[id];
       if (f && f.shownLabel) return f.shownLabel;
       if (!fr) return p.shownLabel || (p.shown ? "Shown in " + p.shown : "");
@@ -165,7 +174,8 @@ export function orderHasCandle(items) {
 /* Price of one line, validated. Returns null if the options aren't allowed. */
 export function linePrice(item) {
   const p = PRODUCTS.find(x => x.id === item.id);
-  if (!p || !SCENTS[item.scent]) return null;
+  if (!p || p.soldOut || !SCENTS[item.scent]) return null;
+  if (p.scents && !p.scents.includes(item.scent)) return null;
   if (p.vessels ? !p.vessels.includes(item.vessel) : item.vessel) return null;
   if (p.wax) {
     if (!WAX[item.wax] || (item.wax === "multi" && !p.multi)) return null;
@@ -178,7 +188,8 @@ export function linePrice(item) {
 }
 
 export function describe(item, lang = "en") {
-  const w = words(lang);
+  const w = words(lang), detail = w.detail(item.id);
+  if (detail) return `${w.scent(item.scent)} · ${detail}`;
   if (w.fr) return [w.scent(item.scent),
           item.vessel && `Contenant ${w.vessel(item.vessel).toLowerCase()}`,
           item.wax && `Cire ${w.wax(item.wax).toLowerCase()}`,
